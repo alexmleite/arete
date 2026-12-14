@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F4F7FA" id="meta-theme-color" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ARETE" />
+  <title>ARETE — Archetype Calibration</title>
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%231A73E8'/%3E%3Cpolygon points='64,20 108,64 64,108 20,64' fill='rgba(255,255,255,0.22)' stroke='%23FFFFFF' stroke-width='7'/%3E%3Ccircle cx='64' cy='20' r='7' fill='%23F59E0B'/%3E%3Ccircle cx='108' cy='64' r='7' fill='%2364748B'/%3E%3Ccircle cx='64' cy='108' r='7' fill='%238B5CF6'/%3E%3Ccircle cx='20' cy='64' r='7' fill='%23EF4444'/%3E%3C/svg%3E" />
+
+  <style>
+    /* =====================================================================
+       1. STRICT HORIZONTAL VIEWPORT LOCK & SCALABLE TOKENS
+       ===================================================================== */
+    :root {
+      --scale: 1;
+      --bg: #F4F7FA;
+      --surface: #FFFFFF;
+      --surface-alt: #EDF2F7;
+      --border: #D4DEE9;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --primary: #1A73E8;
+      --primary-soft: #E8F0FE;
+      --primary-fill: rgba(26, 115, 232, 0.22);
+
+      /* Archetype Palette */
+      --c-king: #D97706;
+      --c-king-soft: #FEF3C7;
+      --c-king-text: #92400E;
+
+      --c-warrior: #475569;
+      --c-warrior-soft: #E2E8F0;
+      --c-warrior-text: #1E293B;
+
+      --c-magician: #7C3AED;
+      --c-magician-soft: #EDE9FE;
+      --c-magician-text: #5B21B6;
+
+      --c-lover: #DC2626;
+      --c-lover-soft: #FEE2E2;
+      --c-lover-text: #991B1B;
+
+      /* Status Palette */
+      --done: #0D9488;
+      --done-soft: #CCFBF1;
+      --done-text: #115E59;
+
+      /* High-Contrast Diamond Radar */
+      --radar-even: #E2E8F0;
+      --radar-odd: #F8FAFC;
+      --radar-stroke: #94A3B8;
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0B0F17;
+      --surface: #141B29;
+      --surface-alt: #1C2536;
+      --border: #2B364B;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --primary: #4F9CF9;
+      --primary-soft: rgba(79, 156, 249, 0.18);
+      --primary-fill: rgba(79, 156, 249, 0.28);
+
+      --c-king: #F59E0B;
+      --c-king-soft: rgba(245, 158, 11, 0.18);
+      --c-king-text: #FCD34D;
+
+      --c-warrior: #94A3B8;
+      --c-warrior-soft: rgba(148, 163, 184, 0.18);
+      --c-warrior-text: #E2E8F0;
+
+      --c-magician: #8B5CF6;
+      --c-magician-soft: rgba(139, 92, 246, 0.22);
+      --c-magician-text: #C4B5FD;
+
+      --c-lover: #EF4444;
+      --c-lover-soft: rgba(239, 68, 68, 0.18);
+      --c-lover-text: #FCA5A5;
+
+      --done: #14B8A6;
+      --done-soft: rgba(20, 184, 166, 0.18);
+      --done-text: #5EEAD4;
+
+      --radar-even: #1E293B;
+      --radar-odd: #151E2E;
+      --radar-stroke: #475569;
+
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      overscroll-behavior-x: none;
+      box-sizing: border-box;
+      -webkit-text-size-adjust: none;
+      text-size-adjust: none;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      min-width: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: none;
+      text-size-adjust: none;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: calc(20px * var(--scale));
+      line-height: 1.45;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* =====================================================================
+       2. TOP HEADER (SINGLE CLEAN ROW, MAX-WIDTH 520px)
+       ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+
+    .topbar-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: calc(22px * var(--scale));
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .icon-toggle-btn:active {
+      transform: scale(0.95);
+      border-color: var(--primary);
+    }
+
+    .font-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 66px;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: calc(17px * var(--scale));
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .font-toggle-btn:active {
+      transform: scale(0.95);
+      border-color: var(--primary);
+    }
+
+    /* =====================================================================
+       3. MAIN CONTAINER & CARDS
+       ===================================================================== */
+    .main-wrap {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 14px 14px calc(120px + var(--safe-bottom)) 14px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .kicker {
+      font-size: calc(16px * var(--scale));
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .hero-axis-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0 0;
+      font-size: calc(23px * var(--scale));
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .hero-arch-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .section-title {
+      font-size: calc(21px * var(--scale));
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 2px 0 0;
+      color: var(--text);
+    }
+
+    /* =====================================================================
+       4. DIAMOND RADAR SVG CONTAINER
+       ===================================================================== */
+    .radar-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 8px 0 0;
+      width: 100%;
+    }
+
+    .radar-svg {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      display: block;
+    }
+
+    /* =====================================================================
+       5. 7-DAY GOOGLE HEALTH PILL CAPSULES
+       ===================================================================== */
+    .pills-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+      margin-top: 14px;
+      width: 100%;
+    }
+
+    .health-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      padding: 8px 2px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .health-pill:active {
+      transform: scale(0.95);
+    }
+
+    .health-pill.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .health-pill.st-done {
+      background: var(--done-soft);
+      border-color: var(--done);
+    }
+
+    .pill-day {
+      font-size: calc(15px * var(--scale));
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .health-pill.selected .pill-day {
+      color: var(--primary);
+    }
+
+    .pill-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: calc(15px * var(--scale));
+      font-weight: 800;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .st-done .pill-badge {
+      background: var(--done);
+      border-color: var(--done);
+      color: #FFFFFF;
+    }
+
+    /* =====================================================================
+       6. TAGS, INLINE ICONS, BUTTONS & INPUTS
+       ===================================================================== */
+    .arch-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: calc(15px * var(--scale));
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .tag-king { background: var(--c-king-soft); color: var(--c-king-text); }
+    .tag-warrior { background: var(--c-warrior-soft); color: var(--c-warrior-text); }
+    .tag-magician { background: var(--c-magician-soft); color: var(--c-magician-text); }
+    .tag-lover { background: var(--c-lover-soft); color: var(--c-lover-text); }
+
+    .challenge-title {
+      font-size: calc(20px * var(--scale));
+      font-weight: 800;
+      color: var(--text);
+      margin: 12px 0 6px;
+      line-height: 1.3;
+    }
+
+    .challenge-text {
+      font-size: calc(18px * var(--scale));
+      font-weight: 500;
+      color: var(--text);
+      margin: 0 0 14px;
+      line-height: 1.45;
+    }
+
+    .summary-rows {
+      margin-top: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: calc(16px * var(--scale));
+    }
+
+    .summary-row-label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .summary-row-val {
+      color: var(--text);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-align: right;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: calc(17px * var(--scale));
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 6px 12px;
+      font-size: calc(15px * var(--scale));
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-done-full {
+      background: var(--done);
+      border-color: var(--done);
+      color: #FFFFFF;
+    }
+
+    .btn-danger {
+      color: #DC2626;
+      border-color: #DC2626;
+      background: transparent;
+    }
+
+    html[data-theme="dark"] .btn-danger {
+      color: #EF4444;
+      border-color: #EF4444;
+    }
+
+    .stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: calc(17px * var(--scale));
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    /* =====================================================================
+       7. TEST SCREEN (16-ITEM ASSESSMENT)
+       ===================================================================== */
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .arch-section-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: calc(20px * var(--scale));
+      font-weight: 800;
+      margin: 22px 0 8px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .q-block {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-block:last-child {
+      border-bottom: none;
+    }
+
+    .q-label {
+      font-size: calc(18px * var(--scale));
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .likert-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+    }
+
+    .likert-btn {
+      min-height: 50px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: calc(18px * var(--scale));
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .likert-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .likert-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: calc(14px * var(--scale));
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* =====================================================================
+       8. 7 DAYS SCREEN & LOG SCREEN
+       ===================================================================== */
+    .day-item-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .day-item-card.active-day {
+      border-color: var(--primary);
+    }
+
+    .day-item-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: calc(17px * var(--scale));
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+      width: 100%;
+    }
+
+    .stat-tile {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 8px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: calc(24px * var(--scale));
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-caption {
+      font-size: calc(15px * var(--scale));
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .log-entry-row {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: calc(17px * var(--scale));
+    }
+
+    .log-entry-row:last-child {
+      border-bottom: none;
+    }
+
+    /* =====================================================================
+       9. BOTTOM NAVIGATION BAR (4 TABS, NO WRAPPING OR CLIPPING)
+       ===================================================================== */
+    .bottom-nav-wrap {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 6px 10px calc(18px + var(--safe-bottom)) 10px;
+    }
+
+    .bottom-nav {
+      max-width: 520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 58px;
+      padding: 4px 2px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: calc(14px * var(--scale));
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .nav-tab.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .nav-tab svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       10. MODALS & TOAST
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 500px;
+      padding: 20px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .toast {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: calc(16px * var(--scale));
+      font-weight: 700;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    html[data-theme="dark"] .toast {
+      background: #F1F5F9;
+      color: #0F172A;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP HEADER: ARETE + ICON-ONLY THEME TOGGLE + CYCLIC FONT BUTTON -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+            <polygon points="12 2 22 12 12 22 2 12 12 2" />
+          </svg>
+        </div>
+        <h1 class="brand-title">ARETE</h1>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="icon-toggle-btn" id="theme-toggle-btn" aria-label="Theme: Auto" title="Theme: Auto">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
+          </svg>
+        </button>
+        <button type="button" class="font-toggle-btn" id="font-toggle-btn" aria-label="Cycle text size">
+          A
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast" class="toast" role="status">Saved</div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="main-wrap">
+    <!-- SCREEN 1: HOME -->
+    <section id="screen-home" class="screen active">
+      <div class="card" id="home-profile-card"></div>
+
+      <div class="card">
+        <div class="card-top-row">
+          <div>
+            <p class="kicker">Weekly Calibration</p>
+            <h2 class="section-title" id="home-progress-heading">0 of 7 Days</h2>
+          </div>
+          <button type="button" class="btn btn-sm" id="home-all-days-btn">All Days</button>
+        </div>
+        <div class="pills-grid" id="home-pills-grid"></div>
+      </div>
+
+      <div class="card" id="home-today-card"></div>
+
+      <div class="card" id="home-summary-card"></div>
+    </section>
+
+    <!-- SCREEN 2: TEST (16-ITEM ASSESSMENT) -->
+    <section id="screen-test" class="screen">
+      <div class="card">
+        <div class="card-top-row">
+          <div>
+            <p class="kicker" id="test-answered-count">16 of 16 answered</p>
+            <h2 class="section-title">16-Item Assessment</h2>
+          </div>
+          <button type="button" class="btn btn-sm" id="test-clear-btn">Clear</button>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="test-progress-fill" style="width: 100%;"></div>
+        </div>
+
+        <div id="test-questions-container"></div>
+
+        <div style="margin-top: 20px;">
+          <button type="button" class="btn btn-primary btn-block" id="test-submit-btn">
+            Save &amp; Generate 7-Day Plan
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: 7 DAYS -->
+    <section id="screen-days" class="screen">
+      <div id="days-list-container"></div>
+
+      <div class="card">
+        <p class="kicker">Next Rotation</p>
+        <h3 class="section-title" style="margin-bottom: 12px;">Refresh Calibration Plan</h3>
+        <button type="button" class="btn btn-primary btn-block" id="days-new-cycle-btn">
+          Start New 7-Day Cycle
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: LOG & BACKUP -->
+    <section id="screen-log" class="screen">
+      <div class="card">
+        <p class="kicker" id="log-cycle-label">Cycle #1</p>
+        <h2 class="section-title">Weekly Completion</h2>
+        <div class="stats-grid" id="log-stats-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title" style="margin-bottom: 8px;">Completed &amp; Notes</h2>
+        <div id="log-notes-container"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title" style="margin-bottom: 12px;">Backup &amp; Data</h2>
+        <div class="stack">
+          <button type="button" class="btn btn-primary" id="log-export-btn">Export JSON</button>
+          <button type="button" class="btn" id="log-import-btn">Import JSON</button>
+          <button type="button" class="btn btn-danger" id="log-reset-btn">Reset Cycle &amp; Data</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAVIGATION BAR (4 TABS) -->
+  <div class="bottom-nav-wrap">
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <button type="button" class="nav-tab active" data-tab="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+        </svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="test">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polygon points="12 2 22 12 12 22 2 12 12 2" />
+        </svg>
+        <span>Test</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="days">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="3" y="4" width="18" height="17" rx="3" />
+          <path d="M8 2v4M16 2v4M3 10h18M9 15l2 2 4-4" />
+        </svg>
+        <span>7 Days</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="log">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M4 6h16M4 12h16M4 18h10" />
+        </svg>
+        <span>Log</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: RETEST CHOICE -->
+  <div id="modal-retest" class="modal-backdrop">
+    <div class="modal-panel">
+      <h3 class="section-title">Update 7-Day Plan</h3>
+      <p class="kicker" style="margin: 10px 0 16px;">
+        You already have logged progress in this cycle. How would you like to apply your updated scores?
+      </p>
+      <div class="stack">
+        <button type="button" class="btn btn-primary" id="retest-keep-btn">
+          Keep completed days &amp; update pending
+        </button>
+        <button type="button" class="btn" id="retest-reset-btn">
+          Start fresh 7-day cycle from Day 1
+        </button>
+        <button type="button" class="btn" id="retest-cancel-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: IMPORT JSON -->
+  <div id="modal-import" class="modal-backdrop">
+    <div class="modal-panel">
+      <div class="card-top-row">
+        <h3 class="section-title">Import JSON</h3>
+        <button type="button" class="btn btn-sm" id="import-close-btn">Close</button>
+      </div>
+      <div class="stack" style="margin-top: 10px;">
+        <input type="file" accept=".json,application/json" class="input" id="import-file-input" />
+        <textarea id="import-json-input" rows="4" class="input" placeholder="Paste exported JSON here..."></textarea>
+        <button type="button" class="btn btn-primary btn-block" id="import-confirm-btn">Restore Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RESET DATA -->
+  <div id="modal-reset" class="modal-backdrop">
+    <div class="modal-panel">
+      <h3 class="section-title">Reset All Data?</h3>
+      <p class="kicker" style="margin: 10px 0 16px;">
+        This resets your scores to baseline and clears your 7-day progress and reflection notes.
+      </p>
+      <div class="stack">
+        <button type="button" class="btn btn-danger" id="reset-confirm-btn">Yes, Reset Everything</button>
+        <button type="button" class="btn" id="reset-cancel-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // =====================================================================
+      // 1. ARCHETYPE METADATA & INLINE GEOMETRIC SVG ICONS
+      // =====================================================================
+      const STORAGE_KEY = "arete_app_v6_state";
+
+      const ARCH_META = {
+        king: {
+          id: "king",
+          name: "King",
+          upper: "KING",
+          color: "#F59E0B",
+          darkColor: "#F59E0B",
+          tagClass: "tag-king"
+        },
+        warrior: {
+          id: "warrior",
+          name: "Warrior",
+          upper: "WARRIOR",
+          color: "#475569",
+          darkColor: "#94A3B8",
+          tagClass: "tag-warrior"
+        },
+        magician: {
+          id: "magician",
+          name: "Magician",
+          upper: "MAGICIAN",
+          color: "#8B5CF6",
+          darkColor: "#8B5CF6",
+          tagClass: "tag-magician"
+        },
+        lover: {
+          id: "lover",
+          name: "Lover",
+          upper: "LOVER",
+          color: "#EF4444",
+          darkColor: "#EF4444",
+          tagClass: "tag-lover"
+        }
+      };
+
+      function getArchColor(archId, isDark) {
+        const meta = ARCH_META[archId] || ARCH_META.king;
+        return isDark ? meta.darkColor : meta.color;
+      }
+
+      function getArchIconSvg(archId, size = 18, color = null) {
+        const isDark = getEffectiveTheme() === "dark";
+        const strokeCol = color || getArchColor(archId, isDark);
+
+        if (archId === "king") {
+          // Geometric Crown in Gold/Amber
+          return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${strokeCol}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M3 18h18M4 15l2-9 6 5 6-5 2 9H4z"/></svg>`;
+        }
+        if (archId === "warrior") {
+          // Minimalist Vertical Sword in Slate Steel
+          return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${strokeCol}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M12 2l2.5 3v10h-5V5L12 2zM7 15h10M12 15v5M10 21h4"/></svg>`;
+        }
+        if (archId === "magician") {
+          // 4-Point Star / Astrolabe Prism in Mystical Violet
+          return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${strokeCol}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"/><circle cx="12" cy="12" r="2"/></svg>`;
+        }
+        // Geometric Heart / Flame in Crimson Red
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${strokeCol}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M12 20.5S4 15.2 4 9.2A4.7 4.7 0 0112 6a4.7 4.7 0 018 3.2c0 6-8 11.3-8 11.3z"/></svg>`;
+      }
+
+      const QUESTIONS = [
+        // KING (4) -> baseline sum = 16 -> 80%
+        { arch: "king", text: "In chaotic situations, I organize priorities and keep others grounded." },
+        { arch: "king", text: "I set clear boundaries and say no to demands outside my core focus." },
+        { arch: "king", text: "I give others real ownership without micromanaging how they work." },
+        { arch: "king", text: "I make decisions based on long-term stability rather than short-term impulse." },
+        // WARRIOR (4) -> baseline sum = 15 -> 75%
+        { arch: "warrior", text: "I execute difficult tasks even when emotional motivation disappears." },
+        { arch: "warrior", text: "I address necessary conflicts directly, firmly, and calmly." },
+        { arch: "warrior", text: "I take decisive action without waiting for ideal conditions." },
+        { arch: "warrior", text: "I maintain consistent physical and mental discipline each week." },
+        // MAGICIAN (4) -> baseline sum = 17 -> 85%
+        { arch: "magician", text: "I identify the root cause of a problem before jumping into action." },
+        { arch: "magician", text: "I step back during tense moments to assess the facts objectively." },
+        { arch: "magician", text: "I distill complex problems into a few clear, actionable steps." },
+        { arch: "magician", text: "I enjoy mastering systems and methods that improve outcomes." },
+        // LOVER (4) -> baseline sum = 14 -> 70%
+        { arch: "lover", text: "I unplug from tasks to be genuinely present during conversations." },
+        { arch: "lover", text: "I notice fatigue early and take real rest without guilt." },
+        { arch: "lover", text: "I feel genuine enthusiasm and vitality in my daily pursuits." },
+        { arch: "lover", text: "I listen to people fully without trying to fix everything right away." }
+      ];
+
+      const CHALLENGE_BANK = {
+        king: {
+          activate: [
+            {
+              title: "Sovereign Priority",
+              action: "Define 1 non-negotiable priority today and finish it before checking messages. Say a clean no to 1 distraction."
+            },
+            {
+              title: "Order Out of Noise",
+              action: "Spend 4 minutes trimming your task list down to the 3 outcomes that truly matter this week."
+            },
+            {
+              title: "Decisive Ownership",
+              action: "Make 1 pending decision today with clear ownership and state the exact next step in two sentences."
+            }
+          ],
+          balance: [
+            {
+              title: "Release Control",
+              action: "Delegate or hand off 1 task today without correcting the other person's method. Trust the result."
+            },
+            {
+              title: "Listen First",
+              action: "In your next conversation, listen until the very end and ask 1 open question before stating your view."
+            },
+            {
+              title: "Empower Another",
+              action: "Let a minor choice go someone else's way today and observe how things adapt without your control."
+            }
+          ]
+        },
+        warrior: {
+          activate: [
+            {
+              title: "Immediate Strike",
+              action: "Pick the task you delayed longest and work on it within 5 minutes for a focused 15-minute sprint."
+            },
+            {
+              title: "Clean Boundary",
+              action: "State 1 clear boundary or overdue request today using direct, calm, and unambiguous language."
+            },
+            {
+              title: "Physical Grounding",
+              action: "Complete 20 minutes of deliberate physical movement today to sharpen energy and follow-through."
+            }
+          ],
+          balance: [
+            {
+              title: "Tactical Pause",
+              action: "When friction hits today, pause for 10 full seconds before responding. Choose calm firmness over force."
+            },
+            {
+              title: "Hard Cutoff",
+              action: "Stop working at your planned cutoff hour today instead of pushing through fatigue. Protect recovery."
+            },
+            {
+              title: "Ship at 80%",
+              action: "Deliver a solid '80% good' version of a task today rather than over-polishing minor details."
+            }
+          ]
+        },
+        magician: {
+          activate: [
+            {
+              title: "Root-Cause Lens",
+              action: "Before acting on a recurring issue today, write its true root cause in 2 sentences. Act only on that lever."
+            },
+            {
+              title: "Three-Step Map",
+              action: "Outline the 3 essential steps of a complex task before starting execution. Cut extra complexity."
+            },
+            {
+              title: "Verify Assumption",
+              action: "Check the primary evidence behind 1 assumption you hold today before acting on it."
+            }
+          ],
+          balance: [
+            {
+              title: "Three-Sentence Clarity",
+              action: "Deliver a technical explanation or key decision today in 3 direct sentences or fewer."
+            },
+            {
+              title: "Close Analysis",
+              action: "End research on a pending choice today and commit using the facts already in front of you."
+            },
+            {
+              title: "Empathy Before Logic",
+              action: "In a discussion today, acknowledge the human feeling in the room before offering analytical fixes."
+            }
+          ]
+        },
+        lover: {
+          activate: [
+            {
+              title: "Unplugged Presence",
+              action: "Take 15 completely screen-free minutes during a meal or walk today. Focus on breathing and physical senses."
+            },
+            {
+              title: "Undivided Attention",
+              action: "Have a 10-minute conversation today with your phone in another room and full eye contact."
+            },
+            {
+              title: "Sensory Transition",
+              action: "End your workday with a deliberate 5-minute physical reset—stretching or fresh air—before touching any screen."
+            }
+          ],
+          balance: [
+            {
+              title: "Single-Channel Focus",
+              action: "Silence all notifications for 30 minutes and stay with 1 single task from start to finish."
+            },
+            {
+              title: "Impulse Delay",
+              action: "When you feel an urge to check feeds or messages impulsively today, pause 10 minutes first."
+            },
+            {
+              title: "Anchor Inspiration",
+              action: "Take 1 creative idea from today and place it into a concrete 15-minute calendar block."
+            }
+          ]
+        }
+      };
+
+      // =====================================================================
+      // 2. STATE & PERSISTENCE (PRE-LOADED BASELINE PROFILE)
+      // =====================================================================
+      // Baseline answers produce: King 80%, Warrior 75%, Magician 85%, Lover 70%
+      const BASELINE_ANSWERS = [4, 4, 4, 4, 4, 4, 4, 3, 5, 4, 4, 4, 4, 3, 4, 3];
+
+      function createDefaultState() {
+        const defaultState = {
+          themeMode: "auto", // "auto" | "light" | "dark"
+          scaleStep: 1.0,    // 1.0 | 1.15 | 1.28 | 1.4
+          hasResult: true,
+          cycleNumber: 1,
+          rotationSeed: 0,
+          selectedDay: 1,
+          answers: [...BASELINE_ANSWERS],
+          plan: [],
+          logs: {
+            1: { done: false, note: "" },
+            2: { done: false, note: "" },
+            3: { done: false, note: "" },
+            4: { done: false, note: "" },
+            5: { done: false, note: "" },
+            6: { done: false, note: "" },
+            7: { done: false, note: "" }
+          }
+        };
+        defaultState.plan = build7DayPlan(computeScores(defaultState.answers), 0);
+        return defaultState;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.answers) || parsed.answers.length !== 16) {
+            return createDefaultState();
+          }
+          const merged = { ...createDefaultState(), ...parsed };
+          if (!Array.isArray(merged.plan) || merged.plan.length !== 7) {
+            merged.plan = build7DayPlan(computeScores(merged.answers), merged.rotationSeed || 0);
+          }
+          return merged;
+        } catch (err) {
+          return createDefaultState();
+        }
+      }
+
+      let state = loadState();
+      let pendingRetestAnswers = null;
+
+      function saveState(silent = false) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          if (!silent) showToast("Saved");
+        } catch (err) {
+          showToast("Storage error");
+        }
+      }
+
+      // =====================================================================
+      // 3. CYCLIC THEME (ICON-ONLY) & 4-STEP FONT SCALER
+      // =====================================================================
+      const darkMediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+      const THEME_LEVELS = [
+        {
+          mode: "auto",
+          label: "Theme: Auto",
+          svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>`
+        },
+        {
+          mode: "light",
+          label: "Theme: Light",
+          svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>`
+        },
+        {
+          mode: "dark",
+          label: "Theme: Dark",
+          svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`
+        }
+      ];
+
+      const FONT_LEVELS = [
+        { scale: 1.0, label: "A" },
+        { scale: 1.15, label: "A+" },
+        { scale: 1.28, label: "A++" },
+        { scale: 1.4, label: "A+++" }
+      ];
+
+      function getEffectiveTheme() {
+        const mode = state.themeMode || "auto";
+        if (mode === "light" || mode === "dark") return mode;
+        return darkMediaQuery.matches ? "dark" : "light";
+      }
+
+      function getScaleValue() {
+        const s = Number(state.scaleStep);
+        const found = FONT_LEVELS.find(item => Math.abs(item.scale - s) < 0.01);
+        return found ? found.scale : 1.0;
+      }
+
+      function applyAppearance() {
+        const mode = state.themeMode || "auto";
+        const effectiveTheme = getEffectiveTheme();
+        document.documentElement.setAttribute("data-theme", effectiveTheme);
+
+        const metaColor = document.getElementById("meta-theme-color");
+        if (metaColor) {
+          metaColor.content = effectiveTheme === "dark" ? "#0B0F17" : "#F4F7FA";
+        }
+
+        const themeObj = THEME_LEVELS.find(item => item.mode === mode) || THEME_LEVELS[0];
+        const themeBtn = document.getElementById("theme-toggle-btn");
+        if (themeBtn) {
+          themeBtn.innerHTML = themeObj.svg;
+          themeBtn.setAttribute("aria-label", themeObj.label);
+          themeBtn.setAttribute("title", themeObj.label);
+        }
+
+        const scaleVal = getScaleValue();
+        document.documentElement.style.setProperty("--scale", String(scaleVal));
+        const fontObj = FONT_LEVELS.find(item => Math.abs(item.scale - scaleVal) < 0.01) || FONT_LEVELS[0];
+        const fontBtn = document.getElementById("font-toggle-btn");
+        if (fontBtn) {
+          fontBtn.textContent = fontObj.label;
+        }
+      }
+
+      darkMediaQuery.addEventListener("change", () => {
+        if ((state.themeMode || "auto") === "auto") {
+          applyAppearance();
+          renderAll();
+        }
+      });
+
+      function cycleTheme() {
+        const currentMode = state.themeMode || "auto";
+        const idx = THEME_LEVELS.findIndex(item => item.mode === currentMode);
+        const next = THEME_LEVELS[(idx + 1) % THEME_LEVELS.length];
+        state.themeMode = next.mode;
+        applyAppearance();
+        saveState(true);
+        renderAll();
+        showToast(next.label);
+      }
+
+      function cycleFont() {
+        const currentScale = getScaleValue();
+        const idx = FONT_LEVELS.findIndex(item => Math.abs(item.scale - currentScale) < 0.01);
+        const next = FONT_LEVELS[(idx + 1) % FONT_LEVELS.length];
+        state.scaleStep = next.scale;
+        applyAppearance();
+        saveState(true);
+        renderAll();
+        showToast("Font: " + next.label);
+      }
+
+      // =====================================================================
+      // 4. SCORING ENGINE & DYNAMIC 7-DAY CALIBRATION PLANNER
+      // =====================================================================
+      function computeScores(answersArray = state.answers) {
+        const sums = { king: 0, warrior: 0, magician: 0, lover: 0 };
+        const counts = { king: 0, warrior: 0, magician: 0, lover: 0 };
+
+        QUESTIONS.forEach((q, idx) => {
+          const val = Number(answersArray[idx]) || 0;
+          if (val > 0) {
+            sums[q.arch] += val;
+            counts[q.arch] += 1;
+          }
+        });
+
+        const pct = {};
+        Object.keys(sums).forEach(key => {
+          pct[key] = counts[key] > 0 ? Math.round((sums[key] / 20) * 100) : 20;
+        });
+
+        const sortedDesc = Object.keys(pct)
+          .map(id => ({ id, score: pct[id], meta: ARCH_META[id] }))
+          .sort((a, b) => b.score - a.score);
+
+        const dominant = sortedDesc[0];
+        const secondary = sortedDesc[1];
+        const secondLowest = sortedDesc[2];
+        const lowest = sortedDesc[3];
+        const isDual = (dominant.score - secondary.score) <= 10;
+
+        return {
+          pct,
+          sortedDesc,
+          dominant,
+          secondary,
+          secondLowest,
+          lowest,
+          isDual
+        };
+      }
+
+      function pickChallenge(archId, mode, offset, seed) {
+        const pool = CHALLENGE_BANK[archId][mode];
+        const index = (offset + seed) % pool.length;
+        const meta = ARCH_META[archId];
+        const item = pool[index];
+        return {
+          archId,
+          archName: meta.name,
+          archUpper: meta.upper,
+          tagClass: meta.tagClass,
+          modeLabel: mode === "activate" ? "Activate" : "Shadow Balance",
+          title: item.title,
+          action: item.action
+        };
+      }
+
+      function build7DayPlan(profile, seed = 0) {
+        const low1 = profile.lowest.id;
+        const low2 = profile.secondLowest.id;
+        const dom1 = profile.dominant.id;
+        const sec1 = profile.secondary.id;
+
+        return [
+          { day: 1, ...pickChallenge(low1, "activate", 0, seed) },
+          { day: 2, ...pickChallenge(low2, "activate", 0, seed) },
+          { day: 3, ...pickChallenge(low1, "activate", 1, seed) },
+          { day: 4, ...pickChallenge(low2, "activate", 1, seed) },
+          { day: 5, ...pickChallenge(dom1, "balance", 0, seed) },
+          { day: 6, ...pickChallenge(sec1, "balance", 0, seed) },
+          {
+            day: 7,
+            archId: dom1,
+            archName: ARCH_META[dom1].name,
+            archUpper: ARCH_META[dom1].upper,
+            tagClass: ARCH_META[dom1].tagClass,
+            modeLabel: "Weekly Review",
+            title: "Integration & Shadow Audit",
+            action: "Review the past 6 days for 5 minutes. Note 1 recurring shadow trigger and define 1 practical adjustment for next week."
+          }
+        ];
+      }
+
+      // =====================================================================
+      // 5. HIGH-CONTRAST SVG DIAMOND RADAR WITH INLINE <ICON> <ARCHETYPE> %
+      // =====================================================================
+      function renderDiamondRadarSVG(pct) {
+        const isDark = getEffectiveTheme() === "dark";
+        const scale = getScaleValue();
+
+        const titleFontPx = Math.round(16 * Math.min(scale, 1.25));
+        const pctFontPx = Math.round(18 * Math.min(scale, 1.25));
+
+        const w = 440;
+        const h = 360;
+        const cx = w / 2;
+        const cy = h / 2;
+        const maxR = 88;
+
+        const rKing = ((pct.king || 20) / 100) * maxR;
+        const rWarrior = ((pct.warrior || 20) / 100) * maxR;
+        const rMagician = ((pct.magician || 20) / 100) * maxR;
+        const rLover = ((pct.lover || 20) / 100) * maxR;
+
+        const levels = [1.0, 0.75, 0.5, 0.25];
+        const gridDiamonds = levels.map((lvl, i) => {
+          const r = maxR * lvl;
+          const pts = `${cx},${cy - r} ${cx + r},${cy} ${cx},${cy + r} ${cx - r},${cy}`;
+          const fill = i % 2 === 0 ? "var(--radar-even)" : "var(--radar-odd)";
+          const sw = i === 0 ? "2" : "1.2";
+          return `<polygon points="${pts}" fill="${fill}" stroke="var(--radar-stroke)" stroke-width="${sw}" />`;
+        }).join("");
+
+        const dataPoly = [
+          `${cx},${cy - rKing}`,
+          `${cx + rWarrior},${cy}`,
+          `${cx},${cy + rMagician}`,
+          `${cx - rLover},${cy}`
+        ].join(" ");
+
+        const cKing = getArchColor("king", isDark);
+        const cWarrior = getArchColor("warrior", isDark);
+        const cMagician = getArchColor("magician", isDark);
+        const cLover = getArchColor("lover", isDark);
+
+        return `
+          <svg class="radar-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="4 Archetypes Diamond Radar">
+            ${gridDiamonds}
+            <line x1="${cx}" y1="${cy - maxR}" x2="${cx}" y2="${cy + maxR}" stroke="var(--radar-stroke)" stroke-width="1.2" stroke-dasharray="3,3" />
+            <line x1="${cx - maxR}" y1="${cy}" x2="${cx + maxR}" y2="${cy}" stroke="var(--radar-stroke)" stroke-width="1.2" stroke-dasharray="3,3" />
+
+            <polygon points="${dataPoly}" fill="var(--primary-fill)" stroke="var(--primary)" stroke-width="3" stroke-linejoin="round" />
+
+            <circle cx="${cx}" cy="${cy - rKing}" r="6" fill="${cKing}" stroke="var(--surface)" stroke-width="2" />
+            <circle cx="${cx + rWarrior}" cy="${cy}" r="6" fill="${cWarrior}" stroke="var(--surface)" stroke-width="2" />
+            <circle cx="${cx}" cy="${cy + rMagician}" r="6" fill="${cMagician}" stroke="var(--surface)" stroke-width="2" />
+            <circle cx="${cx - rLover}" cy="${cy}" r="6" fill="${cLover}" stroke="var(--surface)" stroke-width="2" />
+
+            <!-- TOP VERTEX: <Crown> KING % -->
+            <g transform="translate(${cx - 68}, ${cy - maxR - 47})">
+              <path d="M2 16h16M3 13l1.8-7.5 5.2 4 5.2-4L17 13H3z" fill="none" stroke="${cKing}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <text x="${cx - 42}" y="${cy - maxR - 32}" fill="var(--text)" font-size="${titleFontPx}" font-weight="800" text-anchor="start">
+              KING <tspan fill="${cKing}" font-size="${pctFontPx}">${pct.king}%</tspan>
+            </text>
+
+            <!-- RIGHT VERTEX: <Sword> WARRIOR % -->
+            <g transform="translate(${cx + maxR + 10}, ${cy - 30})">
+              <path d="M9 1l2 2.5v8.5H7V3.5L9 1zM5 12h8M9 12v4M7.5 17h3" fill="none" stroke="${cWarrior}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <text x="${cx + maxR + 30}" y="${cy - 14}" fill="var(--text)" font-size="${titleFontPx}" font-weight="800" text-anchor="start">WARRIOR</text>
+            <text x="${cx + maxR + 12}" y="${cy + 12}" fill="${cWarrior}" font-size="${pctFontPx}" font-weight="800" text-anchor="start">${pct.warrior}%</text>
+
+            <!-- BOTTOM VERTEX: <Star> MAGICIAN % -->
+            <g transform="translate(${cx - 90}, ${cy + maxR + 18})">
+              <path d="M9 1l2 6L17 9l-6 2-2 6-2-6-6-2 6-2 2-6z" fill="none" stroke="${cMagician}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <text x="${cx - 66}" y="${cy + maxR + 33}" fill="var(--text)" font-size="${titleFontPx}" font-weight="800" text-anchor="start">
+              MAGICIAN <tspan fill="${cMagician}" font-size="${pctFontPx}">${pct.magician}%</tspan>
+            </text>
+
+            <!-- LEFT VERTEX: <Heart> LOVER % -->
+            <g transform="translate(${cx - maxR - 98}, ${cy - 30})">
+              <path d="M9 17S2 12.5 2 7.5A4 4 0 019 4.8 4 4 0 0116 7.5c0 5-7 9.5-7 9.5z" fill="none" stroke="${cLover}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <text x="${cx - maxR - 12}" y="${cy - 14}" fill="var(--text)" font-size="${titleFontPx}" font-weight="800" text-anchor="end">LOVER</text>
+            <text x="${cx - maxR - 12}" y="${cy + 12}" fill="${cLover}" font-size="${pctFontPx}" font-weight="800" text-anchor="end">${pct.lover}%</text>
+          </svg>
+        `;
+      }
+
+      // =====================================================================
+      // 6. RENDER ALL 4 SCREENS
+      // =====================================================================
+      function renderAll() {
+        applyAppearance();
+        renderHomeScreen();
+        renderTestScreen();
+        renderDaysScreen();
+        renderLogScreen();
+      }
+
+      function renderHomeScreen() {
+        const profileCard = document.getElementById("home-profile-card");
+        const progressHeading = document.getElementById("home-progress-heading");
+        const pillsGrid = document.getElementById("home-pills-grid");
+        const todayCard = document.getElementById("home-today-card");
+        const summaryCard = document.getElementById("home-summary-card");
+
+        const profile = computeScores();
+
+        // Dominant Axis Title with inline <icon> <ARCHETYPE>
+        const domHtml = `
+          <span class="hero-arch-item">
+            ${getArchIconSvg(profile.dominant.id, 24)}
+            <span>${profile.dominant.meta.upper}</span>
+          </span>
+        `;
+        const secHtml = profile.isDual ? `
+          <span>+</span>
+          <span class="hero-arch-item">
+            ${getArchIconSvg(profile.secondary.id, 24)}
+            <span>${profile.secondary.meta.upper}</span>
+          </span>
+        ` : "";
+
+        profileCard.innerHTML = `
+          <div class="card-top-row">
+            <p class="kicker">Dominant Axis</p>
+            <button type="button" class="btn btn-sm" id="home-retake-btn">Retake</button>
+          </div>
+          <div class="hero-axis-wrap">
+            ${domHtml}
+            ${secHtml}
+          </div>
+          <div class="radar-wrap">
+            ${renderDiamondRadarSVG(profile.pct)}
+          </div>
+        `;
+
+        document.getElementById("home-retake-btn").addEventListener("click", () => switchTab("test"));
+
+        // 7-Day Calibration Pills
+        let completedCount = 0;
+        pillsGrid.innerHTML = state.plan.map(item => {
+          const log = state.logs[item.day] || { done: false, note: "" };
+          if (log.done) completedCount++;
+
+          const stClass = log.done ? "st-done" : "";
+          const selClass = state.selectedDay === item.day ? "selected" : "";
+          const badgeChar = log.done ? "✓" : item.day;
+
+          return `
+            <button type="button" class="health-pill ${stClass} ${selClass}" data-day="${item.day}">
+              <span class="pill-day">D${item.day}</span>
+              <span class="pill-badge">${badgeChar}</span>
+            </button>
+          `;
+        }).join("");
+
+        pillsGrid.querySelectorAll(".health-pill").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const d = Number(btn.getAttribute("data-day"));
+            state.selectedDay = d;
+            saveState(true);
+            renderHomeScreen();
+          });
+        });
+
+        progressHeading.textContent = `${completedCount} of 7 Days`;
+
+        // Today's Challenge Card
+        const currentPlan = state.plan.find(p => p.day === state.selectedDay) || state.plan[0];
+        const currentLog = state.logs[currentPlan.day] || { done: false, note: "" };
+
+        todayCard.innerHTML = `
+          <div class="card-top-row">
+            <span class="kicker">Today's Challenge · Day ${currentPlan.day}</span>
+            <span class="arch-tag ${currentPlan.tagClass}">
+              ${getArchIconSvg(currentPlan.archId, 16, "currentColor")}
+              <span>${currentPlan.archUpper}</span>
+            </span>
+          </div>
+
+          <h3 class="challenge-title">${currentPlan.title}</h3>
+          <p class="challenge-text">${currentPlan.action}</p>
+
+          <input
+            type="text"
+            class="input"
+            id="home-day-note-input"
+            style="margin-bottom: 12px;"
+            placeholder="Quick reflection or trigger note..."
+            value="${escapeHtml(currentLog.note)}"
+          />
+
+          <button type="button" class="btn btn-block ${currentLog.done ? 'btn-done-full' : 'btn-primary'}" id="home-complete-day-btn">
+            ${currentLog.done ? `✓ Day ${currentPlan.day} Completed` : `Complete Day ${currentPlan.day}`}
+          </button>
+        `;
+
+        document.getElementById("home-day-note-input").addEventListener("input", e => {
+          updateDayNote(currentPlan.day, e.target.value);
+        });
+
+        document.getElementById("home-complete-day-btn").addEventListener("click", () => {
+          toggleDayDone(currentPlan.day);
+        });
+
+        // Quick Summary Card
+        summaryCard.innerHTML = `
+          <p class="kicker">Quick Summary</p>
+          <div class="summary-rows">
+            <div class="summary-row">
+              <span class="summary-row-label">Completed Days</span>
+              <span class="summary-row-val">${completedCount} / 7</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-row-label">Lowest Calibration Axis</span>
+              <span class="summary-row-val">
+                ${getArchIconSvg(profile.lowest.id, 17)}
+                <span>${profile.lowest.meta.upper} (${profile.lowest.score}%)</span>
+              </span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-row-label">Focus Mode</span>
+              <span class="summary-row-val">${currentPlan.modeLabel}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderTestScreen() {
+        const answered = state.answers.filter(v => Number(v) > 0).length;
+        document.getElementById("test-answered-count").textContent = `${answered} of 16 answered`;
+        document.getElementById("test-progress-fill").style.width = `${Math.round((answered / 16) * 100)}%`;
+
+        const isDark = getEffectiveTheme() === "dark";
+        let html = "";
+        let currentGroup = "";
+
+        QUESTIONS.forEach((q, idx) => {
+          if (q.arch !== currentGroup) {
+            currentGroup = q.arch;
+            const meta = ARCH_META[currentGroup];
+            const col = getArchColor(currentGroup, isDark);
+            html += `
+              <h3 class="arch-section-heading" style="color: ${col};">
+                ${getArchIconSvg(currentGroup, 22, col)}
+                <span>${meta.upper}</span>
+              </h3>
+            `;
+          }
+          const selectedVal = Number(state.answers[idx]) || 0;
+          html += `
+            <div class="q-block">
+              <div class="q-label">${idx + 1}. ${q.text}</div>
+              <div class="likert-grid">
+                ${[1, 2, 3, 4, 5].map(num => `
+                  <button type="button" class="likert-btn ${selectedVal === num ? 'selected' : ''}" data-q="${idx}" data-val="${num}">${num}</button>
+                `).join("")}
+              </div>
+              <div class="likert-legend">
+                <span>1 · Disagree</span>
+                <span>5 · Agree</span>
+              </div>
+            </div>
+          `;
+        });
+
+        const container = document.getElementById("test-questions-container");
+        container.innerHTML = html;
+
+        container.querySelectorAll(".likert-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-q"));
+            const val = Number(btn.getAttribute("data-val"));
+            state.answers[idx] = val;
+            saveState(true);
+            renderTestScreen();
+          });
+        });
+      }
+
+      function renderDaysScreen() {
+        const container = document.getElementById("days-list-container");
+        container.innerHTML = state.plan.map(item => {
+          const log = state.logs[item.day] || { done: false, note: "" };
+          const isCurrent = state.selectedDay === item.day;
+
+          return `
+            <div class="day-item-card ${isCurrent ? 'active-day' : ''}" id="day-card-${item.day}">
+              <div class="day-item-header">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong>Day ${item.day}</strong>
+                  <span class="arch-tag ${item.tagClass}">
+                    ${getArchIconSvg(item.archId, 16, "currentColor")}
+                    <span>${item.archUpper}</span>
+                  </span>
+                </div>
+                <span class="kicker">${item.modeLabel}</span>
+              </div>
+
+              <h3 class="challenge-title">${item.title}</h3>
+              <p class="challenge-text">${item.action}</p>
+
+              <button type="button" class="btn btn-block ${log.done ? 'btn-done-full' : ''}" data-toggle-day="${item.day}">
+                ${log.done ? "✓ Completed" : "Mark Complete"}
+              </button>
+
+              <input
+                type="text"
+                class="input"
+                style="margin-top: 10px;"
+                data-note-day="${item.day}"
+                placeholder="Daily reflection or shadow trigger note..."
+                value="${escapeHtml(log.note)}"
+              />
+            </div>
+          `;
+        }).join("");
+
+        container.querySelectorAll("[data-toggle-day]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const d = Number(btn.getAttribute("data-toggle-day"));
+            toggleDayDone(d);
+          });
+        });
+
+        container.querySelectorAll("[data-note-day]").forEach(inp => {
+          inp.addEventListener("input", e => {
+            const d = Number(inp.getAttribute("data-note-day"));
+            updateDayNote(d, e.target.value);
+          });
+        });
+      }
+
+      function renderLogScreen() {
+        let done = 0;
+        for (let d = 1; d <= 7; d++) {
+          if (state.logs[d]?.done) done++;
+        }
+
+        const rate = Math.round((done / 7) * 100);
+        document.getElementById("log-cycle-label").textContent = `Cycle #${state.cycleNumber}`;
+        document.getElementById("log-stats-grid").innerHTML = `
+          <div class="stat-tile">
+            <div class="stat-number">${rate}%</div>
+            <div class="stat-caption">Completion</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-number" style="color: var(--done);">${done}/7</div>
+            <div class="stat-caption">Days Done</div>
+          </div>
+        `;
+
+        const notesBox = document.getElementById("log-notes-container");
+        const recorded = state.plan.filter(item => {
+          const l = state.logs[item.day];
+          return l && (l.done || (l.note && l.note.trim() !== ""));
+        });
+
+        if (!recorded.length) {
+          notesBox.innerHTML = `<p class="kicker">No completed days or reflection notes recorded yet in this cycle.</p>`;
+        } else {
+          notesBox.innerHTML = recorded.map(item => {
+            const l = state.logs[item.day];
+            const statusIcon = l.done ? "✓" : "•";
+            return `
+              <div class="log-entry-row">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:800;">
+                  <span>${statusIcon} Day ${item.day} ·</span>
+                  ${getArchIconSvg(item.archId, 17)}
+                  <span>${item.archUpper}</span>
+                  <span class="kicker" style="font-weight:600;">(${item.title})</span>
+                </div>
+                ${l.note ? `<div class="kicker" style="margin-top: 4px;">"${escapeHtml(l.note)}"</div>` : ""}
+              </div>
+            `;
+          }).join("");
+        }
+      }
+
+      // =====================================================================
+      // 7. INTERACTIONS, RETEST & BACKUP HANDLERS
+      // =====================================================================
+      function switchTab(tabName) {
+        document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+        document.querySelectorAll(".nav-tab").forEach(el => el.classList.remove("active"));
+        const targetScreen = document.getElementById(`screen-${tabName}`);
+        const targetTab = document.querySelector(`.nav-tab[data-tab="${tabName}"]`);
+        if (targetScreen) targetScreen.classList.add("active");
+        if (targetTab) targetTab.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function toggleDayDone(day) {
+        if (!state.logs[day]) state.logs[day] = { done: false, note: "" };
+        state.logs[day].done = !state.logs[day].done;
+        state.selectedDay = day;
+        saveState();
+        renderAll();
+      }
+
+      let noteSaveTimer = null;
+      function updateDayNote(day, value) {
+        if (!state.logs[day]) state.logs[day] = { done: false, note: "" };
+        state.logs[day].note = value;
+        clearTimeout(noteSaveTimer);
+        noteSaveTimer = setTimeout(() => {
+          saveState(true);
+          renderLogScreen();
+        }, 250);
+      }
+
+      function handleCalculateClick() {
+        const answeredCount = state.answers.filter(v => Number(v) > 0).length;
+        if (answeredCount < 16) {
+          showToast(`${16 - answeredCount} questions remaining`);
+          return;
+        }
+
+        const hasExistingProgress = Object.values(state.logs).some(
+          l => l.done || (l.note && l.note.trim() !== "")
+        );
+
+        if (hasExistingProgress) {
+          pendingRetestAnswers = [...state.answers];
+          document.getElementById("modal-retest").classList.add("open");
+          return;
+        }
+
+        applyNewAssessment(false);
+      }
+
+      function applyNewAssessment(startFreshCycle) {
+        if (pendingRetestAnswers) {
+          state.answers = [...pendingRetestAnswers];
+          pendingRetestAnswers = null;
+        }
+        state.hasResult = true;
+        const profile = computeScores(state.answers);
+        const newPlan = build7DayPlan(profile, state.rotationSeed || 0);
+
+        if (startFreshCycle) {
+          state.cycleNumber = (state.cycleNumber || 1) + 1;
+          state.selectedDay = 1;
+          state.plan = newPlan;
+          for (let d = 1; d <= 7; d++) {
+            state.logs[d] = { done: false, note: "" };
+          }
+        } else {
+          state.plan = state.plan.map((existing, idx) => {
+            const log = state.logs[existing.day];
+            if (log && log.done) return existing;
+            return newPlan[idx];
+          });
+        }
+
+        saveState();
+        renderAll();
+        switchTab("home");
+        showToast("7-Day plan updated");
+      }
+
+      function startNewCycle() {
+        state.cycleNumber = (state.cycleNumber || 1) + 1;
+        state.rotationSeed = (state.rotationSeed || 0) + 1;
+        state.selectedDay = 1;
+        const profile = computeScores(state.answers);
+        state.plan = build7DayPlan(profile, state.rotationSeed);
+        for (let d = 1; d <= 7; d++) {
+          state.logs[d] = { done: false, note: "" };
+        }
+        saveState();
+        renderAll();
+        switchTab("home");
+        showToast(`Cycle #${state.cycleNumber} started`);
+      }
+
+      function exportJsonBackup() {
+        const dataStr = JSON.stringify(state, null, 2);
+        const blob = new Blob([dataStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `arete-backup-cycle-${state.cycleNumber}.json`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast("JSON exported");
+      }
+
+      function confirmImportJson() {
+        try {
+          const raw = document.getElementById("import-json-input").value.trim();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.answers) || parsed.answers.length !== 16) {
+            showToast("Invalid JSON format");
+            return;
+          }
+          state = { ...createDefaultState(), ...parsed };
+          saveState();
+          document.getElementById("modal-import").classList.remove("open");
+          renderAll();
+          switchTab("home");
+          showToast("Backup restored");
+        } catch (err) {
+          showToast("Import error");
+        }
+      }
+
+      function confirmResetData() {
+        const savedScale = state.scaleStep;
+        const savedTheme = state.themeMode;
+        state = createDefaultState();
+        state.scaleStep = savedScale;
+        state.themeMode = savedTheme;
+        saveState();
+        document.getElementById("modal-reset").classList.remove("open");
+        renderAll();
+        switchTab("home");
+        showToast("Data reset");
+      }
+
+      function escapeHtml(text) {
+        return String(text || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      let toastTimeout = null;
+      function showToast(message) {
+        const toastEl = document.getElementById("toast");
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 2000);
+      }
+
+      // =====================================================================
+      // 8. WIRE STATIC EVENT LISTENERS & BOOT
+      // =====================================================================
+      document.getElementById("theme-toggle-btn").addEventListener("click", cycleTheme);
+      document.getElementById("font-toggle-btn").addEventListener("click", cycleFont);
+      document.getElementById("home-all-days-btn").addEventListener("click", () => switchTab("days"));
+
+      document.getElementById("test-clear-btn").addEventListener("click", () => {
+        state.answers = new Array(16).fill(0);
+        saveState(true);
+        renderTestScreen();
+        showToast("Answers cleared");
+      });
+
+      document.getElementById("test-submit-btn").addEventListener("click", handleCalculateClick);
+      document.getElementById("days-new-cycle-btn").addEventListener("click", startNewCycle);
+
+      document.getElementById("log-export-btn").addEventListener("click", exportJsonBackup);
+      document.getElementById("log-import-btn").addEventListener("click", () => {
+        document.getElementById("import-json-input").value = "";
+        document.getElementById("modal-import").classList.add("open");
+      });
+      document.getElementById("log-reset-btn").addEventListener("click", () => {
+        document.getElementById("modal-reset").classList.add("open");
+      });
+
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          switchTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      // Modals
+      document.getElementById("retest-keep-btn").addEventListener("click", () => {
+        document.getElementById("modal-retest").classList.remove("open");
+        applyNewAssessment(false);
+      });
+      document.getElementById("retest-reset-btn").addEventListener("click", () => {
+        document.getElementById("modal-retest").classList.remove("open");
+        applyNewAssessment(true);
+      });
+      document.getElementById("retest-cancel-btn").addEventListener("click", () => {
+        document.getElementById("modal-retest").classList.remove("open");
+      });
+
+      document.getElementById("import-close-btn").addEventListener("click", () => {
+        document.getElementById("modal-import").classList.remove("open");
+      });
+      document.getElementById("import-file-input").addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          document.getElementById("import-json-input").value = ev.target.result;
+        };
+        reader.readAsText(file);
+      });
+      document.getElementById("import-confirm-btn").addEventListener("click", confirmImportJson);
+
+      document.getElementById("reset-confirm-btn").addEventListener("click", confirmResetData);
+      document.getElementById("reset-cancel-btn").addEventListener("click", () => {
+        document.getElementById("modal-reset").classList.remove("open");
+      });
+
+      ["modal-retest", "modal-import", "modal-reset"].forEach(modalId => {
+        document.getElementById(modalId).addEventListener("click", e => {
+          if (e.target.id === modalId) {
+            e.target.classList.remove("open");
+          }
+        });
+      });
+
+      // Initial render
+      renderAll();
+    });
+  </script>
+</body>
+</html>
