@@ -13,93 +13,174 @@
       --borg-font-scale: 1;
       --borg-ease: cubic-bezier(0.22, 1, 0.36, 1);
       --borg-dur: 200ms;
-      --borg-flip-dur: 240ms;
+      --borg-flip-dur: 220ms;
+
+      /* Dark Mode Tonal Tokens (Default) */
+      --bg-app: #0e1319;
+      --bg-card: #18202b;
+      --bg-tonal: #222c3a;
+      --bg-tonal-hover: #2a3647;
+      --ink-primary: #f3f6fb;
+      --ink-muted: #9aa6b5;
+      --hairline: rgba(255, 255, 255, 0.08);
+      --accent-green: #22c55e;
+      --accent-green-bg: rgba(34, 197, 94, 0.16);
+      --accent-green-ink: #071b0e;
+      --accent-amber: #f59e0b;
+      --accent-amber-bg: rgba(245, 158, 11, 0.16);
+      --accent-amber-ink: #111827;
+    }
+
+    html.theme-light {
+      --bg-app: #f2f5f9;
+      --bg-card: #ffffff;
+      --bg-tonal: #e8edf3;
+      --bg-tonal-hover: #dde4ec;
+      --ink-primary: #111827;
+      --ink-muted: #526071;
+      --hairline: rgba(17, 24, 39, 0.08);
+      --accent-green: #16a34a;
+      --accent-green-bg: #dcfce7;
+      --accent-green-ink: #ffffff;
+      --accent-amber: #d97706;
+      --accent-amber-bg: rgba(217, 119, 6, 0.14);
+      --accent-amber-ink: #ffffff;
     }
 
     html {
       font-size: calc(16px * var(--borg-font-scale));
       scroll-behavior: smooth;
+      background-color: var(--bg-app);
+      color: var(--ink-primary);
     }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--ink-primary);
       overflow-x: hidden;
       max-width: 100vw;
       font-variant-numeric: tabular-nums;
       transition: background-color var(--borg-dur) var(--borg-ease), color var(--borg-dur) var(--borg-ease);
     }
 
-    #app-shell,
-    main,
-    section,
-    article,
-    .borg-surface,
-    .borg-subsurface {
-      max-width: 100%;
-      overflow-x: hidden;
+    .tonal-card {
+      background-color: var(--bg-card);
+      color: var(--ink-primary);
+      border-radius: 1.5rem;
+      transition: background-color var(--borg-dur) var(--borg-ease), color var(--borg-dur) var(--borg-ease), transform var(--borg-dur) var(--borg-ease);
     }
 
-    .borg-transition {
-      transition:
-        background-color var(--borg-dur) var(--borg-ease),
-        border-color var(--borg-dur) var(--borg-ease),
-        color var(--borg-dur) var(--borg-ease),
-        transform var(--borg-dur) var(--borg-ease),
-        opacity var(--borg-dur) var(--borg-ease),
-        width 240ms var(--borg-ease);
+    .tonal-sub {
+      background-color: var(--bg-tonal);
+      color: var(--ink-primary);
+      transition: background-color var(--borg-dur) var(--borg-ease), color var(--borg-dur) var(--borg-ease);
     }
 
-    @keyframes borgFlipOutForward {
-      0% {
-        opacity: 1;
-        transform: perspective(900px) rotateX(0deg) translateY(0);
-      }
-      100% {
-        opacity: 0;
-        transform: perspective(900px) rotateX(15deg) translateY(12px);
-      }
+    .tonal-btn {
+      background-color: var(--bg-tonal);
+      color: var(--ink-primary);
+      transition: background-color var(--borg-dur) var(--borg-ease), color var(--borg-dur) var(--borg-ease), transform var(--borg-dur) var(--borg-ease);
     }
 
-    @keyframes borgFlipInReveal {
-      0% {
-        opacity: 0;
-        transform: perspective(900px) rotateX(-13deg) translateY(-10px);
-      }
-      100% {
-        opacity: 1;
-        transform: perspective(900px) rotateX(0deg) translateY(0);
-      }
+    .tonal-btn:hover {
+      background-color: var(--bg-tonal-hover);
     }
 
-    .borg-flip-handoff {
-      animation: borgFlipOutForward var(--borg-flip-dur) var(--borg-ease) forwards;
-      transform-origin: center bottom;
+    .muted-ink {
+      color: var(--ink-muted);
     }
 
-    .borg-flip-enter {
-      animation: borgFlipInReveal var(--borg-flip-dur) var(--borg-ease) forwards;
-      transform-origin: center top;
+    .borg-header {
+      background-color: var(--bg-app);
+      border-bottom: 1px solid var(--hairline);
     }
 
-    .safe-bottom-nav {
+    .borg-nav {
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--hairline);
       padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
     }
 
+    .borg-input {
+      background-color: var(--bg-tonal);
+      color: var(--ink-primary);
+      border: 1.5px solid transparent;
+      transition: background-color var(--borg-dur) var(--borg-ease), border-color var(--borg-dur) var(--borg-ease);
+    }
+
+    .borg-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .borg-input:focus {
+      outline: none;
+      border-color: var(--accent-amber);
+    }
+
+    .btn-done {
+      background-color: var(--accent-green);
+      color: var(--accent-green-ink);
+      transition: filter var(--borg-dur) var(--borg-ease), transform var(--borg-dur) var(--borg-ease), background-color var(--borg-dur) var(--borg-ease);
+    }
+
+    .btn-done:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-amber {
+      background-color: var(--accent-amber);
+      color: var(--accent-amber-ink);
+      transition: filter var(--borg-dur) var(--borg-ease), transform var(--borg-dur) var(--borg-ease);
+    }
+
+    .btn-amber:hover {
+      filter: brightness(1.06);
+    }
+
+    .borg-ease {
+      transition: all var(--borg-dur) var(--borg-ease);
+    }
+
+    @keyframes borgFlipOut {
+      0% {
+        opacity: 1;
+        transform: perspective(800px) rotateX(0deg) translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: perspective(800px) rotateX(10deg) translateY(10px);
+      }
+    }
+
+    @keyframes borgFlipIn {
+      0% {
+        opacity: 0;
+        transform: perspective(800px) rotateX(-8deg) translateY(-8px);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(800px) rotateX(0deg) translateY(0);
+      }
+    }
+
+    .anim-out {
+      animation: borgFlipOut var(--borg-flip-dur) var(--borg-ease) forwards;
+    }
+
+    .anim-in {
+      animation: borgFlipIn var(--borg-flip-dur) var(--borg-ease) forwards;
+    }
+
     button:focus-visible,
-    input:focus-visible,
-    textarea:focus-visible {
-      outline: 2.5px solid #e08e1b;
+    input:focus-visible {
+      outline: 2.5px solid var(--accent-amber);
       outline-offset: 2px;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-      .borg-flip-handoff,
-      .borg-flip-enter {
-        animation: none !important;
-      }
+      html { scroll-behavior: auto; }
+      .anim-out, .anim-in { animation: none !important; }
       *, *::before, *::after {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
@@ -107,1653 +188,1119 @@
     }
   </style>
 </head>
-<body class="bg-[#0E1116] text-[#F3F5F8] antialiased selection:bg-amber-400 selection:text-slate-950">
-  <div id="app-shell" class="min-h-screen flex flex-col justify-between bg-[#0E1116] text-[#F3F5F8]">
-    <!-- Minimalist Sticky Header -->
-    <header id="app-header" class="sticky top-0 z-30 border-b border-[#232936] bg-[#0E1116] px-3.5 sm:px-4 py-3 borg-transition">
+<body class="antialiased">
+  <div id="app-shell" class="min-h-screen flex flex-col">
+
+    <!-- ==================== 1. MINIMALIST STICKY HEADER ==================== -->
+    <header class="borg-header sticky top-0 z-30 px-3.5 py-2.5">
       <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
-        <!-- Left: BORG wordmark/logo + active archetype icon & name + horizontal belt pill -->
+        <!-- Left: BORG emblem + wordmark + active archetype + small circular belt badge -->
         <div class="flex items-center gap-2 min-w-0">
           <div class="flex items-center gap-1.5 shrink-0">
-            <svg class="w-6 h-6 text-amber-400 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-              <rect x="3" y="3" width="22" height="22" rx="8" stroke="currentColor" stroke-width="2" fill="rgba(251,191,36,0.14)" />
-              <path d="M9.5 8.5h6a3.5 3.5 0 0 1 0 7h-6v-7zm0 7h6.5a3.7 3.7 0 0 1 0 7.4H9.5v-7.4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            <svg class="w-6 h-6 shrink-0" style="color: var(--accent-amber);" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="3" y="3" width="22" height="22" rx="7" stroke="currentColor" stroke-width="2" fill="rgba(245,158,11,0.14)" />
+              <path d="M9.5 8.5h5.8a3.2 3.2 0 0 1 0 6.4H9.5V8.5zm0 6.4h6.3a3.4 3.4 0 0 1 0 6.8H9.5v-6.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
             </svg>
-            <span class="font-extrabold tracking-wider text-base sm:text-lg leading-none">BORG</span>
+            <span class="font-extrabold tracking-wide text-base leading-none">BORG</span>
           </div>
 
-          <div id="header-archetype-cluster" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-bold truncate borg-transition"></div>
-          <span id="header-belt-pill" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-extrabold tracking-wide shrink-0 borg-transition"></span>
+          <div id="header-archetype" class="tonal-sub inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-bold truncate"></div>
+
+          <!-- Small circular belt badge matching the 21-challenge progression circles -->
+          <span id="header-belt-circle" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-[9px] font-extrabold leading-none shrink-0 borg-ease" aria-label="Current belt"></span>
         </div>
 
-        <!-- Right: ONLY two minimalist cycling pills (Font size A & Day/Night icon) -->
+        <!-- Right: ONLY two minimalist pills (A font cycle + Sun/Moon icon) -->
         <div class="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
-            id="font-cycle-pill"
+            id="font-cycle-btn"
             aria-label="Cycle text size"
-            class="pill-control inline-flex items-center justify-center px-3 py-1.5 rounded-full text-xs font-extrabold border borg-transition cursor-pointer"
+            class="tonal-btn px-2.5 h-8 rounded-full text-xs font-extrabold inline-flex items-center justify-center cursor-pointer"
           >
-            <span id="font-cycle-value">A</span>
+            <span id="font-cycle-label">A</span>
           </button>
 
           <button
             type="button"
-            id="theme-cycle-pill"
-            aria-label="Toggle light and dark theme"
-            class="pill-control inline-flex items-center justify-center w-9 h-8 rounded-full border borg-transition cursor-pointer"
+            id="theme-toggle-btn"
+            aria-label="Toggle light or dark theme"
+            class="tonal-btn w-8 h-8 rounded-full inline-flex items-center justify-center cursor-pointer"
           >
-            <span id="theme-cycle-icon" class="inline-flex items-center justify-center" aria-hidden="true"></span>
+            <span id="theme-icon" class="inline-flex items-center justify-center" aria-hidden="true"></span>
           </button>
         </div>
       </div>
     </header>
 
-    <!-- Non-blocking Inline Toast Banner -->
-    <div id="status-banner" class="hidden max-w-2xl w-full mx-auto px-3.5 sm:px-4 pt-3">
-      <div id="status-banner-inner" class="rounded-full px-4 py-2 text-xs sm:text-sm font-semibold border flex items-center justify-between gap-3 borg-transition">
-        <span id="status-banner-text" class="truncate"></span>
-        <button
-          type="button"
-          id="status-banner-close"
-          class="px-3 py-1 rounded-full text-xs font-bold bg-black/15 hover:bg-black/25 borg-transition cursor-pointer shrink-0"
-        >
-          Dismiss
-        </button>
+    <!-- Inline Toast Banner -->
+    <div id="toast-wrap" class="hidden max-w-2xl w-full mx-auto px-3.5 pt-3">
+      <div id="toast-inner" class="tonal-sub rounded-full px-4 py-2 text-xs font-semibold flex items-center justify-between gap-2">
+        <span id="toast-text" class="truncate"></span>
+        <button type="button" id="toast-dismiss" class="text-xs font-extrabold opacity-75 hover:opacity-100 cursor-pointer shrink-0">OK</button>
       </div>
     </div>
 
-    <!-- Main View Container -->
-    <main class="flex-1 max-w-2xl w-full mx-auto px-3.5 sm:px-4 pt-4 pb-28 space-y-5">
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 max-w-2xl w-full mx-auto px-3.5 pt-4 pb-28 space-y-4">
+
       <!-- ==================== TAB 1: HOME ==================== -->
-      <section id="tab-home" class="space-y-5" aria-label="Home">
-        <!-- First-entry Callout Card (shown only when test is NOT completed) -->
-        <div id="first-entry-test-card" class="hidden borg-surface rounded-3xl border border-amber-400/60 p-5 space-y-3.5 borg-transition">
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400/15 text-amber-400 border border-amber-400/35">
-              First Step
-            </span>
-            <span class="text-xs font-semibold muted-text">12 statements</span>
-          </div>
-          <h2 class="text-xl font-extrabold leading-snug">Take the Archetype Test First</h2>
-          <p class="secondary-text text-sm leading-relaxed">
-            Discover your balance across King, Warrior, Magician, and Lover and start daily challenges tailored to strengthen and balance your foundation.
+      <section id="tab-home" class="space-y-4" aria-label="Home">
+        <!-- First-entry Test Prompt (HIDDEN once testCompleted === true) -->
+        <div id="first-entry-card" class="hidden tonal-card p-5 space-y-3" style="box-shadow: inset 0 0 0 1.5px var(--accent-amber);">
+          <h2 class="text-lg font-extrabold leading-snug">Take the Archetype Test First</h2>
+          <p class="muted-ink text-sm leading-relaxed">
+            Answer 12 quick, unbiased statements to discover your current balance across King, Warrior, Magician, and Lover and start your personalized numbered challenge queue.
           </p>
           <div class="pt-1">
-            <button
-              type="button"
-              id="first-entry-take-test-btn"
-              class="px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm inline-flex items-center gap-2 borg-transition cursor-pointer"
-            >
+            <button type="button" id="first-entry-go-test" class="btn-amber px-5 py-2.5 rounded-full text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer">
               <span>Take test</span>
-              <span aria-hidden="true">-&gt;</span>
+              <span aria-hidden="true">&rarr;</span>
             </button>
           </div>
         </div>
 
-        <!-- Home Main Stack (Exact required order) -->
-        <div id="home-active-stack" class="space-y-5">
-          <!-- Section 1: 21-Challenge Belt Progression -->
-          <div class="borg-surface rounded-3xl border p-4 sm:p-5 space-y-3.5 borg-transition">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="text-base sm:text-lg font-extrabold">21-Challenge Belt Path</h2>
-              <span id="belt-progress-counter" class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-amber-400/15 text-amber-400 border border-amber-400/35"></span>
-            </div>
-
-            <div
-              id="belt-progress-bar"
-              role="progressbar"
-              aria-valuemin="0"
-              aria-valuemax="21"
-              aria-valuenow="0"
-              class="progress-rail w-full h-3 rounded-full overflow-hidden border borg-transition"
-            >
-              <div id="belt-progress-fill" class="h-full rounded-full bg-[#16A34A] borg-transition" style="width: 0%;"></div>
-            </div>
-
-            <!-- 5 Circular Belt Badges with belt name inside -->
-            <div id="belt-badges-grid" class="grid grid-cols-5 gap-1.5 sm:gap-2 pt-0.5"></div>
-
-            <!-- Single short motivational sentence -->
-            <p id="belt-motivating-sentence" class="secondary-text text-xs sm:text-sm leading-relaxed"></p>
+        <!-- 21-Challenge Belt Path -->
+        <div class="tonal-card p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-extrabold">Belt Path</h2>
+            <span id="belt-counter" class="tonal-sub px-3 py-1 rounded-full text-xs font-extrabold" style="color: var(--accent-amber);">0/21</span>
           </div>
 
-          <!-- Section 2: 7-Day Weekly Strip (Sunday to Saturday) -->
-          <div class="borg-surface rounded-3xl border p-4 sm:p-5 space-y-3.5 borg-transition">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h2 class="text-base sm:text-lg font-extrabold">Weekly Strip</h2>
-                <p id="weekly-strip-range" class="muted-text text-xs"></p>
-              </div>
-              <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-400/15 text-amber-400 border border-amber-400/35">
-                Sun – Sat
-              </span>
-            </div>
-            <div id="weekly-strip-days" class="grid grid-cols-7 gap-1.5 sm:gap-2" role="list" aria-label="Sunday to Saturday week"></div>
+          <div class="tonal-sub w-full h-2.5 rounded-full overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="21" id="belt-bar-wrap">
+            <div id="belt-bar-fill" class="h-full rounded-full borg-ease" style="width: 0%; background-color: var(--accent-green);"></div>
           </div>
 
-          <!-- Section 3: Current Open Challenge Card -->
-          <div id="current-challenge-card" class="borg-surface rounded-3xl border-2 border-amber-400/80 p-4 sm:p-5 space-y-3.5 borg-transition">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-400/20 text-amber-400 border border-amber-400/40">
-                Open Challenge
-              </span>
-              <span id="current-challenge-meta" class="muted-text text-xs font-semibold"></span>
-            </div>
+          <div id="belt-circles-row" class="grid grid-cols-5 gap-1.5 pt-0.5"></div>
 
-            <div id="current-challenge-archetype" class="inline-flex items-center gap-2 text-sm font-bold"></div>
-            <h2 id="current-challenge-title" class="text-xl sm:text-2xl font-extrabold leading-snug"></h2>
-            <p id="current-challenge-desc" class="secondary-text text-sm sm:text-base leading-relaxed"></p>
+          <p id="belt-sentence" class="muted-ink text-xs leading-relaxed"></p>
+        </div>
 
-            <div class="pt-1 flex items-end gap-2.5">
-              <textarea
-                id="current-challenge-note"
-                rows="2"
-                placeholder="Write a brief optional note..."
-                aria-label="Optional note saved when marking done"
-                class="borg-input flex-1 min-w-0 rounded-2xl border px-3.5 py-2.5 text-sm resize-none borg-transition"
-              ></textarea>
-              <button
-                type="button"
-                id="current-challenge-mark-done-btn"
-                class="shrink-0 px-4 py-2.5 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold text-xs sm:text-sm inline-flex items-center gap-1.5 borg-transition cursor-pointer"
-              >
-                <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                  <path d="M3.2 8.4l3.1 3.1 6.5-6.6" />
-                </svg>
-                <span>Mark done</span>
-              </button>
-            </div>
+        <!-- Compact Weekly Strip (Sun -> Sat) -->
+        <div class="tonal-card p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-extrabold">This Week</h2>
+            <span id="week-range" class="muted-ink text-xs font-medium"></span>
           </div>
+          <div id="week-strip-grid" class="grid grid-cols-7 gap-1.5"></div>
+        </div>
 
-          <!-- Section 4: Previous Challenge Card (post-midnight check-in friendly) -->
-          <div id="previous-challenge-card" class="borg-surface rounded-3xl border p-4 sm:p-5 space-y-3 borg-transition">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-2">
-                <span class="muted-text text-xs font-bold uppercase tracking-wider">Previous Challenge</span>
-                <span id="previous-challenge-status-pill" class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-bold"></span>
-              </div>
-              <span id="previous-challenge-meta" class="muted-text text-xs font-semibold"></span>
-            </div>
+        <!-- Current Active Challenge Card (gym-style, stays until Done or Skip) -->
+        <div id="home-current-wrap"></div>
 
-            <div id="previous-challenge-archetype" class="inline-flex items-center gap-2 text-sm font-bold"></div>
-            <h3 id="previous-challenge-title" class="text-lg font-extrabold leading-snug"></h3>
-            <p id="previous-challenge-desc" class="secondary-text text-sm leading-relaxed"></p>
-            <p id="previous-challenge-note" class="text-xs font-semibold text-amber-400 hidden"></p>
+        <!-- Previous Challenge Card (most recently acted item) -->
+        <div id="home-previous-wrap" class="space-y-2"></div>
 
-            <!-- Actions when previous challenge is Open vs Done -->
-            <div id="previous-open-controls" class="hidden pt-1 flex items-end gap-2.5">
-              <textarea
-                id="previous-challenge-note-input"
-                rows="2"
-                placeholder="Write a brief optional note..."
-                aria-label="Optional note for previous challenge"
-                class="borg-input flex-1 min-w-0 rounded-2xl border px-3.5 py-2.5 text-sm resize-none borg-transition"
-              ></textarea>
-              <button
-                type="button"
-                id="previous-challenge-mark-done-btn"
-                class="shrink-0 px-4 py-2.5 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold text-xs sm:text-sm inline-flex items-center gap-1.5 borg-transition cursor-pointer"
-              >
-                <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                  <path d="M3.2 8.4l3.1 3.1 6.5-6.6" />
-                </svg>
-                <span>Mark done</span>
-              </button>
-            </div>
-
-            <div id="previous-done-controls" class="hidden pt-1 flex items-center justify-between gap-2.5 flex-wrap">
-              <span class="muted-text text-xs">Post-midnight check-in supported</span>
-              <button
-                type="button"
-                id="previous-challenge-reopen-btn"
-                class="pill-control px-4 py-1.5 rounded-full border text-xs font-extrabold borg-transition cursor-pointer"
-              >
-                Reopen
-              </button>
-            </div>
+        <!-- Archetype Radar Diamond -->
+        <div class="tonal-card p-4 space-y-2.5">
+          <div>
+            <h2 class="text-sm font-extrabold">Archetype Radar</h2>
+            <p class="muted-ink text-xs">King · Warrior · Magician · Lover</p>
           </div>
-
-          <!-- Section 5: Archetype Radar Diamond -->
-          <div class="borg-surface rounded-3xl border p-4 sm:p-5 space-y-3 borg-transition">
-            <div>
-              <h2 class="text-base sm:text-lg font-extrabold">Archetype Radar</h2>
-              <p class="muted-text text-xs">King (Top) · Warrior (Right) · Magician (Bottom) · Lover (Left)</p>
-            </div>
-
-            <div class="flex items-center justify-center py-1">
-              <svg
-                id="radar-diamond"
-                viewBox="0 0 320 260"
-                class="w-full max-w-[330px] h-auto"
-                role="img"
-                aria-label="Radar diamond for King, Warrior, Magician, and Lover"
-              ></svg>
-            </div>
-
-            <div id="radar-archetype-pills" class="grid grid-cols-2 gap-2"></div>
+          <div class="flex items-center justify-center">
+            <svg id="radar-svg" viewBox="0 0 320 250" class="w-full max-w-[300px] h-auto" role="img" aria-label="Archetype balance radar diamond"></svg>
           </div>
-
-          <!-- Section 6: Summary of Completed Challenges -->
-          <div class="borg-surface rounded-3xl border p-4 sm:p-5 space-y-3.5 borg-transition">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div>
-                <h2 class="text-base sm:text-lg font-extrabold">Completed Challenges</h2>
-                <p id="completed-summary-caption" class="muted-text text-xs"></p>
-              </div>
-              <span id="completed-count-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#16A34A]/15 text-[#16A34A] border border-[#16A34A]/35"></span>
-            </div>
-
-            <div id="completed-challenges-list" class="space-y-2"></div>
-          </div>
+          <div id="radar-pills" class="grid grid-cols-2 gap-2"></div>
         </div>
       </section>
 
       <!-- ==================== TAB 2: CALENDAR ==================== -->
-      <section id="tab-calendar" class="hidden space-y-5" aria-label="Calendar">
-        <!-- Single Full Calendar Month Grid with < and > Navigation Arrows -->
-        <div class="borg-surface rounded-3xl border p-4 sm:p-5 space-y-4 borg-transition">
+      <section id="tab-calendar" class="hidden space-y-4" aria-label="Calendar">
+        <!-- Single Full Calendar Month -->
+        <div class="tonal-card p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <button
-              type="button"
-              id="month-prev-btn"
-              aria-label="Previous month"
-              class="pill-control w-10 h-10 rounded-full border font-extrabold text-sm inline-flex items-center justify-center shrink-0 borg-transition cursor-pointer"
-            >
-              &lt;
-            </button>
-
+            <button type="button" id="cal-prev-btn" aria-label="Previous month" class="tonal-btn w-9 h-9 rounded-full font-extrabold text-sm inline-flex items-center justify-center cursor-pointer">&lt;</button>
             <div class="text-center min-w-0">
-              <h2 id="calendar-month-heading" class="text-lg sm:text-xl font-extrabold truncate"></h2>
-              <p id="calendar-month-sub" class="muted-text text-xs"></p>
+              <h2 id="cal-month-title" class="text-base font-extrabold truncate"></h2>
+              <p id="cal-month-sub" class="muted-ink text-xs"></p>
             </div>
-
-            <button
-              type="button"
-              id="month-next-btn"
-              aria-label="Next month"
-              class="pill-control w-10 h-10 rounded-full border font-extrabold text-sm inline-flex items-center justify-center shrink-0 borg-transition cursor-pointer"
-            >
-              &gt;
-            </button>
+            <button type="button" id="cal-next-btn" aria-label="Next month" class="tonal-btn w-9 h-9 rounded-full font-extrabold text-sm inline-flex items-center justify-center cursor-pointer">&gt;</button>
           </div>
 
-          <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold muted-text">
-            <div>Sun</div>
-            <div>Mon</div>
-            <div>Tue</div>
-            <div>Wed</div>
-            <div>Thu</div>
-            <div>Fri</div>
-            <div>Sat</div>
+          <div class="grid grid-cols-7 gap-1 text-center text-xs font-bold muted-ink">
+            <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
           </div>
 
-          <div id="calendar-month-grid" class="grid grid-cols-7 gap-1.5"></div>
-
-          <div id="calendar-selected-panel" class="borg-subsurface rounded-2xl border p-3.5 space-y-2 borg-transition"></div>
+          <div id="cal-grid" class="grid grid-cols-7 gap-1"></div>
         </div>
 
-        <!-- Reverse-Chronological Challenge List with Single Cycling Filter Pill -->
-        <div class="borg-surface rounded-3xl border p-4 sm:p-5 space-y-4 borg-transition">
-          <div class="flex items-center justify-between gap-2.5 flex-wrap">
-            <div>
-              <h2 class="text-lg font-extrabold">Challenge History</h2>
-              <p class="muted-text text-xs">Newest first</p>
-            </div>
-
-            <button
-              type="button"
-              id="filter-cycle-pill"
-              aria-label="Cycle filter between All, Done, and Open"
-              class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 inline-flex items-center gap-1.5 borg-transition cursor-pointer"
-            >
-              <span id="filter-cycle-value">All</span>
-            </button>
+        <!-- History List Header with Rotating Filter Pill (All -> Done -> Skipped) -->
+        <div class="flex items-center justify-between gap-2 px-1">
+          <div>
+            <h2 class="text-base font-extrabold">History</h2>
+            <p id="cal-history-sub" class="muted-ink text-xs">Acted challenges only</p>
           </div>
-
-          <div id="calendar-reverse-list" class="space-y-2.5"></div>
+          <button
+            type="button"
+            id="cal-filter-btn"
+            aria-label="Cycle filter between All, Done, and Skipped"
+            class="btn-amber px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer"
+          >
+            <span id="cal-filter-label">All</span>
+          </button>
         </div>
+
+        <div id="cal-history-list" class="space-y-3"></div>
       </section>
 
       <!-- ==================== TAB 3: TEST ==================== -->
-      <section id="tab-test" class="hidden space-y-5" aria-label="Test">
-        <div class="borg-surface rounded-3xl border p-4 sm:p-5 space-y-4 borg-transition">
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400/15 text-amber-400 border border-amber-400/35">
-                Calibration
-              </span>
-              <span id="test-status-label" class="muted-text text-xs font-semibold"></span>
+      <section id="tab-test" class="hidden space-y-4" aria-label="Test">
+        <!-- Result Card (shown on Test tab AFTER completing the test) -->
+        <div id="test-result-card" class="hidden tonal-card p-5 space-y-4" style="box-shadow: inset 0 0 0 1.5px var(--accent-green);">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold" style="background-color: var(--accent-green-bg); color: var(--accent-green);">Test Complete</span>
+            <span id="test-result-date" class="muted-ink text-xs font-semibold"></span>
+          </div>
+
+          <div id="test-result-dominant" class="space-y-1"></div>
+          <div id="test-result-growth" class="tonal-sub rounded-2xl p-3.5 text-sm leading-relaxed"></div>
+          <div id="test-result-breakdown" class="grid grid-cols-2 gap-2"></div>
+
+          <div class="space-y-2 pt-1">
+            <p class="muted-ink text-xs leading-relaxed">
+              Your challenge queue is now prioritized toward your growth archetype(s) while mixing in all four for steady balance. Head to Home to begin your next numbered challenge.
+            </p>
+            <button type="button" id="test-go-home-btn" class="btn-amber w-full py-3 rounded-full text-sm font-extrabold cursor-pointer">
+              Go to Home
+            </button>
+          </div>
+        </div>
+
+        <!-- Test Questions Card -->
+        <div class="tonal-card p-4 space-y-4">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-lg font-extrabold">Archetype Balance Test</h2>
+              <span id="test-progress-label" class="muted-ink text-xs font-bold">0/12</span>
             </div>
-            <h2 class="text-xl sm:text-2xl font-extrabold">Archetype Balance Test</h2>
-            <p class="secondary-text text-sm leading-relaxed">
-              Rate each statement from <strong>1</strong> (Disagree) to <strong>5</strong> (Agree). Archetype names are hidden during the test so your responses stay natural and unbiased.
+            <p class="muted-ink text-xs leading-relaxed">
+              Rate each statement from <strong>1</strong> (Disagree) to <strong>5</strong> (Agree). Archetype names are hidden so your answers stay honest and unbiased.
             </p>
           </div>
 
-          <div id="test-questions-list" class="space-y-3"></div>
+          <div id="test-questions-wrap" class="space-y-3"></div>
 
-          <div class="pt-1">
-            <button
-              type="button"
-              id="test-action-btn"
-              class="w-full py-3.5 px-5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm sm:text-base borg-transition cursor-pointer"
-            >
-              Complete Test
-            </button>
-          </div>
+          <p id="test-error-msg" class="hidden text-xs font-bold px-1" style="color: var(--accent-amber);"></p>
+
+          <button type="button" id="test-submit-btn" class="btn-amber w-full py-3.5 rounded-full text-sm font-extrabold cursor-pointer">
+            Complete Test
+          </button>
         </div>
       </section>
 
       <!-- ==================== TAB 4: HELP ==================== -->
       <section id="tab-help" class="hidden space-y-4" aria-label="Help">
-        <div class="borg-surface rounded-3xl border p-4 sm:p-5 space-y-3 borg-transition">
-          <h2 class="text-xl font-extrabold">How BORG Works</h2>
-          <p class="secondary-text text-sm leading-relaxed">
-            <strong>BORG</strong> guides you through a simple rhythm: <strong>take the test first</strong>, discover your current archetype balance, and work through daily challenges to balance and strengthen your foundation—helping you become stronger, more solid, and more robust over time.
-          </p>
-          <p class="secondary-text text-sm leading-relaxed">
-            The name <strong>BORG</strong> comes from Old Norse for a <em>stronghold</em> or solid structure. Rather than chasing quick streaks, you build steady character one day at a time. Everything saves automatically in your browser.
+        <div class="tonal-card p-4 space-y-2.5">
+          <h2 class="text-lg font-extrabold">What is BORG?</h2>
+          <p class="muted-ink text-sm leading-relaxed">
+            <strong>BORG</strong> comes from Old Norse for a <em>stronghold</em>—foundation, structure, steadiness, and discipline. Instead of chasing fragile streaks, you build durable balance one numbered challenge at a time. Everything saves automatically in your browser.
           </p>
         </div>
 
-        <div class="borg-surface rounded-3xl border p-4 sm:p-5 space-y-3 borg-transition">
-          <h2 class="text-lg font-extrabold">The Four Archetypes</h2>
-          <p class="secondary-text text-sm leading-relaxed">
-            The four archetypes—<strong>King</strong>, <strong>Warrior</strong>, <strong>Magician</strong>, and <strong>Lover</strong>—are universal psychological patterns. Although their historical names come from classical psychology and myth, <strong>they are NOT exclusively masculine</strong>; every person expresses and balances all four dimensions regardless of gender.
+        <div class="tonal-card p-4 space-y-2.5">
+          <h2 class="text-base font-extrabold">How It Works</h2>
+          <ol class="muted-ink text-sm space-y-1.5 list-decimal list-inside leading-relaxed">
+            <li><strong>Take the unbiased Test</strong> to measure your current balance across the four archetypes.</li>
+            <li><strong>Review your profile</strong>—see your dominant strength and which archetype(s) need strengthening first.</li>
+            <li><strong>Complete numbered challenges</strong> gym-style (#1, #2, #3...). Your current challenge stays on Home until you mark it <strong>Done</strong> or <strong>Skip</strong>, with no future spoilers.</li>
+          </ol>
+        </div>
+
+        <div class="tonal-card p-4 space-y-3">
+          <h2 class="text-base font-extrabold">The Four Archetypes</h2>
+          <p class="muted-ink text-sm leading-relaxed">
+            Although named after classical myths, <strong>King, Warrior, Magician, and Lover are universal human psychological energies—NOT exclusively masculine</strong>. Every person carries and benefits from balancing all four regardless of gender.
           </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
-            <div class="borg-subsurface rounded-2xl border p-3 space-y-1 borg-transition">
-              <div class="font-extrabold flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                <span>King</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div class="tonal-sub rounded-2xl p-3 space-y-1">
+              <div class="font-extrabold text-sm flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> King
               </div>
-              <p class="muted-text text-xs leading-relaxed">Order, stewardship, calm boundaries, and reliable structure.</p>
+              <p class="muted-ink text-xs leading-relaxed">Order, stewardship, calm boundaries, and reliable structure.</p>
             </div>
-            <div class="borg-subsurface rounded-2xl border p-3 space-y-1 borg-transition">
-              <div class="font-extrabold flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
-                <span>Warrior</span>
+            <div class="tonal-sub rounded-2xl p-3 space-y-1">
+              <div class="font-extrabold text-sm flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span> Warrior
               </div>
-              <p class="muted-text text-xs leading-relaxed">Decisive action, courage, discipline, and steady follow-through.</p>
+              <p class="muted-ink text-xs leading-relaxed">Decisive action, courage, discipline, and steady follow-through.</p>
             </div>
-            <div class="borg-subsurface rounded-2xl border p-3 space-y-1 borg-transition">
-              <div class="font-extrabold flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-violet-400"></span>
-                <span>Magician</span>
+            <div class="tonal-sub rounded-2xl p-3 space-y-1">
+              <div class="font-extrabold text-sm flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-violet-400"></span> Magician
               </div>
-              <p class="muted-text text-xs leading-relaxed">Insight, clear judgment, systems thinking, and deliberate craft.</p>
+              <p class="muted-ink text-xs leading-relaxed">Insight, clear judgment, systems thinking, and deliberate craft.</p>
             </div>
-            <div class="borg-subsurface rounded-2xl border p-3 space-y-1 borg-transition">
-              <div class="font-extrabold flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
-                <span>Lover</span>
+            <div class="tonal-sub rounded-2xl p-3 space-y-1">
+              <div class="font-extrabold text-sm flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span> Lover
               </div>
-              <p class="muted-text text-xs leading-relaxed">Presence, warmth, vitality, and meaningful connection.</p>
+              <p class="muted-ink text-xs leading-relaxed">Presence, warmth, vitality, and meaningful connection.</p>
             </div>
           </div>
         </div>
 
-        <div class="borg-surface rounded-3xl border p-4 sm:p-5 space-y-2.5 borg-transition">
-          <h2 class="text-lg font-extrabold">21-Challenge Belt Progression</h2>
-          <p class="secondary-text text-sm leading-relaxed">
-            Every <strong>21 completed challenges</strong> advances you across five belts: <strong>White</strong> (Base), <strong>Amber</strong> (Consistency), <strong>Green</strong> (Growth), <strong>Brown</strong> (Maturity), and <strong>Black</strong> (Mastery). Progress builds at your own pace with no penalties for missed days, and post-midnight check-ins are supported via the Previous Challenge card on Home.
+        <div class="tonal-card p-4 space-y-2.5">
+          <h2 class="text-base font-extrabold">21-Challenge Belt System</h2>
+          <p class="muted-ink text-sm leading-relaxed">
+            Every <strong>21 Done challenges</strong> advances your belt: <strong>White</strong> (Base) &rarr; <strong>Amber</strong> (Consistency) &rarr; <strong>Green</strong> (Growth) &rarr; <strong>Brown</strong> (Maturity) &rarr; <strong>Black</strong> (Mastery). <strong>Skipped</strong> challenges advance your Home queue without counting toward the 21—you can always mark them <strong>Done</strong> later inside the <strong>Calendar</strong> tab.
           </p>
         </div>
       </section>
     </main>
 
-    <!-- 100% Solid / Opaque Bottom Navigation Bar -->
-    <nav
-      id="bottom-nav"
-      aria-label="Primary Tabs"
-      class="fixed bottom-0 inset-x-0 z-30 border-t border-[#232936] bg-[#0E1116] safe-bottom-nav borg-transition"
-    >
-      <div class="max-w-2xl mx-auto grid grid-cols-4 gap-1 px-2 pt-2">
-        <button
-          type="button"
-          data-tab="home"
-          id="nav-btn-home"
-          class="nav-pill py-2.5 px-2 rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 borg-transition cursor-pointer"
-        >
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M3 10L10 3l7 7v7a1 1 0 0 1-1 1h-4v-5H8v5H4a1 1 0 0 1-1-1v-7z" />
-          </svg>
-          <span>Home</span>
+    <!-- ==================== 2. SOLID STACKED BOTTOM NAV ==================== -->
+    <nav class="borg-nav fixed bottom-0 inset-x-0 z-30" aria-label="Primary Navigation">
+      <div class="max-w-2xl mx-auto grid grid-cols-4 px-2 pt-2">
+        <button type="button" data-tab="home" class="nav-btn flex flex-col items-center gap-1 py-1 cursor-pointer">
+          <span class="nav-pill px-4 py-1 rounded-full inline-flex items-center justify-center borg-ease">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+            </svg>
+          </span>
+          <span class="nav-label text-[11px] font-bold leading-none">Home</span>
         </button>
 
-        <button
-          type="button"
-          data-tab="calendar"
-          id="nav-btn-calendar"
-          class="nav-pill py-2.5 px-2 rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 borg-transition cursor-pointer"
-        >
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <rect x="3" y="4" width="14" height="13" rx="2.5" />
-            <line x1="3" y1="8.5" x2="17" y2="8.5" />
-          </svg>
-          <span>Calendar</span>
+        <button type="button" data-tab="calendar" class="nav-btn flex flex-col items-center gap-1 py-1 cursor-pointer">
+          <span class="nav-pill px-4 py-1 rounded-full inline-flex items-center justify-center borg-ease">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="17" rx="3" />
+              <line x1="3" y1="9.5" x2="21" y2="9.5" />
+              <line x1="8" y1="2.5" x2="8" y2="5.5" />
+              <line x1="16" y1="2.5" x2="16" y2="5.5" />
+            </svg>
+          </span>
+          <span class="nav-label text-[11px] font-bold leading-none">Calendar</span>
         </button>
 
-        <button
-          type="button"
-          data-tab="test"
-          id="nav-btn-test"
-          class="nav-pill py-2.5 px-2 rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 borg-transition cursor-pointer"
-        >
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M4 6h12M4 10h12M4 14h8" />
-            <circle cx="15.5" cy="14" r="2" />
-          </svg>
-          <span>Test</span>
+        <button type="button" data-tab="test" class="nav-btn flex flex-col items-center gap-1 py-1 cursor-pointer">
+          <span class="nav-pill px-4 py-1 rounded-full inline-flex items-center justify-center borg-ease">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="14" y2="17" />
+              <circle cx="18.5" cy="17" r="2" />
+            </svg>
+          </span>
+          <span class="nav-label text-[11px] font-bold leading-none">Test</span>
         </button>
 
-        <button
-          type="button"
-          data-tab="help"
-          id="nav-btn-help"
-          class="nav-pill py-2.5 px-2 rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 borg-transition cursor-pointer"
-        >
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="10" cy="10" r="7.5" />
-            <path d="M8.1 7.6a2 2 0 1 1 2.7 1.8c-.7.3-1.2.8-1.2 1.6" />
-            <circle cx="10" cy="13.8" r="0.85" fill="currentColor" stroke="none" />
-          </svg>
-          <span>Help</span>
+        <button type="button" data-tab="help" class="nav-btn flex flex-col items-center gap-1 py-1 cursor-pointer">
+          <span class="nav-pill px-4 py-1 rounded-full inline-flex items-center justify-center borg-ease">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9.5 9.2a2.5 2.5 0 1 1 3.4 2.3c-.8.4-1.4 1-1.4 1.9" />
+              <circle cx="12" cy="17" r="0.8" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <span class="nav-label text-[11px] font-bold leading-none">Help</span>
         </button>
       </div>
     </nav>
   </div>
 
   <script>
-    const STORAGE_KEY = 'borg_app_state_v2';
+    const STORAGE_KEY = 'borg_v3_state';
     const CHALLENGES_PER_BELT = 21;
-    const GENERATED_DAYS = 90;
     const ARCHETYPES = ['King', 'Warrior', 'Magician', 'Lover'];
-
     const FONT_CYCLE = [
-      { label: 'A', scale: 1 },
-      { label: 'A+', scale: 1.08 },
-      { label: 'A++', scale: 1.16 },
-      { label: 'A+++', scale: 1.24 }
+      { label: 'A', px: 16, scale: 1 },
+      { label: 'A+', px: 18, scale: 1.125 },
+      { label: 'A++', px: 20, scale: 1.25 },
+      { label: 'A+++', px: 22, scale: 1.375 }
     ];
+    const FILTER_CYCLE = ['All', 'Done', 'Skipped'];
 
-    const FILTER_CYCLE = ['All', 'Done', 'Open'];
-
-    // Configurable belt progression array (expandable beyond Black in the future)
     const BELTS = [
-      {
-        id: 'white',
-        shortLabel: 'White',
-        fullName: 'White Belt',
-        meaning: 'Base',
-        motivatingCopy: 'White is your foundation—build steady daily ground so you are ready to step up to Amber.',
-        swatchBg: '#F8FAFC',
-        swatchBorder: '#94A3B8',
-        swatchText: '#0F172A',
-        pillBg: '#F8FAFC',
-        pillText: '#0F172A',
-        pillBorder: '#CBD5E1'
-      },
-      {
-        id: 'amber',
-        shortLabel: 'Amber',
-        fullName: 'Amber Belt',
-        meaning: 'Consistency',
-        motivatingCopy: 'Amber marks real consistency—keep showing up each day to earn your Green belt.',
-        swatchBg: '#F59E0B',
-        swatchBorder: '#B45309',
-        swatchText: '#111827',
-        pillBg: '#F59E0B',
-        pillText: '#111827',
-        pillBorder: '#D97706'
-      },
-      {
-        id: 'green',
-        shortLabel: 'Green',
-        fullName: 'Green Belt',
-        meaning: 'Growth',
-        motivatingCopy: 'Green reflects steady growth across your archetypes—stay consistent to reach Brown.',
-        swatchBg: '#16A34A',
-        swatchBorder: '#166534',
-        swatchText: '#FFFFFF',
-        pillBg: '#16A34A',
-        pillText: '#FFFFFF',
-        pillBorder: '#15803D'
-      },
-      {
-        id: 'brown',
-        shortLabel: 'Brown',
-        fullName: 'Brown Belt',
-        meaning: 'Maturity',
-        motivatingCopy: 'Brown stands for seasoned maturity—hold your standard high to claim the Black belt.',
-        swatchBg: '#854D0E',
-        swatchBorder: '#422006',
-        swatchText: '#FFFFFF',
-        pillBg: '#854D0E',
-        pillText: '#FFFFFF',
-        pillBorder: '#713F12'
-      },
-      {
-        id: 'black',
-        shortLabel: 'Black',
-        fullName: 'Black Belt',
-        meaning: 'Mastery',
-        motivatingCopy: 'Black represents tested mastery—keep practicing daily to keep your foundation sharp.',
-        swatchBg: '#111827',
-        swatchBorder: '#F59E0B',
-        swatchText: '#F9FAFB',
-        pillBg: '#111827',
-        pillText: '#F9FAFB',
-        pillBorder: '#F59E0B'
-      }
+      { id: 'white', label: 'White', short: 'W', meaning: 'Base', copy: 'White is your foundation—build steady daily ground so you are ready to step up to Amber.', bg: '#f8fafc', border: '#94a3b8', ink: '#0f172a' },
+      { id: 'amber', label: 'Amber', short: 'A', meaning: 'Consistency', copy: 'Amber marks real consistency—keep completing challenges to earn your Green belt.', bg: '#f59e0b', border: '#b45309', ink: '#111827' },
+      { id: 'green', label: 'Green', short: 'G', meaning: 'Growth', copy: 'Green reflects steady growth across your archetypes—stay consistent to reach Brown.', bg: '#16a34a', border: '#166534', ink: '#ffffff' },
+      { id: 'brown', label: 'Brown', short: 'B', meaning: 'Maturity', copy: 'Brown stands for seasoned maturity—hold your standard high to claim the Black belt.', bg: '#854d0e', border: '#451a03', ink: '#ffffff' },
+      { id: 'black', label: 'Black', short: 'K', meaning: 'Mastery', copy: 'Black represents tested mastery—keep practicing daily to keep your foundation sharp.', bg: '#111827', border: '#f59e0b', ink: '#f9fafb' }
     ];
 
-    const ARCHETYPE_STYLES = {
-      King: { name: 'King', textClass: 'text-amber-400', strokeHex: '#fbbf24' },
-      Warrior: { name: 'Warrior', textClass: 'text-sky-400', strokeHex: '#38bdf8' },
-      Magician: { name: 'Magician', textClass: 'text-violet-400', strokeHex: '#a78bfa' },
-      Lover: { name: 'Lover', textClass: 'text-rose-400', strokeHex: '#fb7185' }
+    const ARCH_META = {
+      King: { color: '#f59e0b', desc: 'Order, calm boundaries, stewardship, and reliable structure.' },
+      Warrior: { color: '#38bdf8', desc: 'Decisive action, courage, discipline, and steady follow-through.' },
+      Magician: { color: '#a78bfa', desc: 'Insight, clear judgment, systems thinking, and deliberate craft.' },
+      Lover: { color: '#fb7185', desc: 'Presence, warmth, vitality, and meaningful connection.' }
     };
 
-    // Archetype labels are intentionally omitted from test questions
+    // 12 unbiased statements (3 per archetype, NO archetype labels displayed)
     const TEST_ITEMS = [
-      { id: 't1', archetype: 'King', text: 'I step up to bring clear order and steady expectations when things feel scattered.' },
-      { id: 't2', archetype: 'Warrior', text: 'When a demanding task is in front of me, I act directly rather than waiting for ease.' },
-      { id: 't3', archetype: 'Magician', text: 'I look for underlying patterns and root causes before deciding how to respond.' },
-      { id: 't4', archetype: 'Lover', text: 'I pay close attention to warmth, presence, and genuine connection in daily life.' },
-      { id: 't5', archetype: 'King', text: 'Setting calm, clear boundaries protects what matters most without harshness.' },
-      { id: 't6', archetype: 'Warrior', text: 'Keeping my word under pressure matters more to me than avoiding effort.' },
-      { id: 't7', archetype: 'Magician', text: 'I naturally spot simpler systems or clearer ways to structure a task.' },
-      { id: 't8', archetype: 'Lover', text: 'Restorative routines, good food, and unhurried moments keep me grounded.' },
-      { id: 't9', archetype: 'King', text: 'I take ownership of the long-term health and order of my commitments.' },
-      { id: 't10', archetype: 'Warrior', text: 'Focused action helps me move past hesitation quickly.' },
-      { id: 't11', archetype: 'Magician', text: 'I like breaking complex situations down to their core principles.' },
-      { id: 't12', archetype: 'Lover', text: 'Care, appreciation, and shared life moments strongly shape how I show up.' }
+      { id: 'q1', archetype: 'King', text: 'I step up to bring clear order and steady expectations when things feel scattered.' },
+      { id: 'q2', archetype: 'Warrior', text: 'When a demanding task is in front of me, I act directly rather than waiting for ease.' },
+      { id: 'q3', archetype: 'Magician', text: 'I look for underlying patterns and root causes before deciding how to respond.' },
+      { id: 'q4', archetype: 'Lover', text: 'I pay close attention to warmth, presence, and genuine connection in daily life.' },
+      { id: 'q5', archetype: 'King', text: 'Setting calm, clear boundaries protects what matters most without harshness.' },
+      { id: 'q6', archetype: 'Warrior', text: 'Keeping my word under pressure matters more to me than avoiding effort.' },
+      { id: 'q7', archetype: 'Magician', text: 'I naturally spot simpler systems or clearer ways to structure a task.' },
+      { id: 'q8', archetype: 'Lover', text: 'Restorative routines, good food, and unhurried moments keep me grounded.' },
+      { id: 'q9', archetype: 'King', text: 'I take ownership of the long-term health and order of my commitments.' },
+      { id: 'q10', archetype: 'Warrior', text: 'Focused action helps me move past hesitation quickly.' },
+      { id: 'q11', archetype: 'Magician', text: 'I like breaking complex situations down to their core principles.' },
+      { id: 'q12', archetype: 'Lover', text: 'Care, appreciation, and shared life moments strongly shape how I show up.' }
     ];
 
-    const CHALLENGE_POOL = {
+    // ~40 carefully crafted English challenges (10 per archetype)
+    const CHALLENGE_BANK = {
       King: [
-        { title: 'Set One Clear Standard at Your Desk', desc: 'Clear excess clutter from your workspace and define one clear rule for starting today.' },
-        { title: 'Keep a Quiet Commitment Today', desc: 'Complete a promise to yourself or someone else with calm, steady follow-through.' },
-        { title: 'Set a Firm Evening Wind-Down Time', desc: 'Choose a clear cutoff time tonight to step back from work and screens.' },
-        { title: 'Name Your Top Three Priorities', desc: 'Pick the three most important responsibilities today and hold lower tasks back.' },
-        { title: 'Hold a Calm, Direct Exchange', desc: 'Communicate clearly and fairly in a conversation without rushing or defensiveness.' },
-        { title: 'Bring Order to Open Messages', desc: 'Clear or organize pending messages so only actionable items stay open.' }
+        { id: 'k1', title: 'Reset Your Workspace', desc: 'Clear clutter from your desk and define one simple rule for starting tomorrow cleanly.' },
+        { id: 'k2', title: 'Set Three Clear Priorities', desc: 'Write down the three responsibilities that matter most today and keep lower items aside.' },
+        { id: 'k3', title: 'Hold a Calm Boundary', desc: 'Say no clearly and politely to one low-value request that drains your focus.' },
+        { id: 'k4', title: 'Firm Evening Cutoff', desc: 'Choose a clear time tonight to stop work and put screens away.' },
+        { id: 'k5', title: 'Keep One Quiet Promise', desc: 'Complete a commitment you made to yourself or someone else without announcing it.' },
+        { id: 'k6', title: 'Order Open Messages', desc: 'Clear or reply to pending messages so only true action items remain open.' },
+        { id: 'k7', title: 'Review Your Week Ahead', desc: 'Spend 10 minutes checking upcoming commitments and removing unnecessary friction.' },
+        { id: 'k8', title: 'Speak With Calm Directness', desc: 'In one conversation today, state your expectation clearly without rushing or tension.' },
+        { id: 'k9', title: 'Tidy One Shared Space', desc: 'Bring visible order to a room or area used by others as an act of stewardship.' },
+        { id: 'k10', title: 'Own a Small Mistake', desc: 'Acknowledge an oversight plainly, fix what you can, and move forward without excuses.' }
       ],
       Warrior: [
-        { title: 'Start With the Toughest Task', desc: 'Begin your active block with the task you most want to put off and give it 25 focused minutes.' },
-        { title: 'Complete a Deliberate Training Block', desc: 'Finish a physical workout or brisk walk and stay with the full plan.' },
-        { title: 'Remove a Distraction Trigger', desc: 'Mute non-essential notifications and close distracting tabs during a work block.' },
-        { title: 'Stay Grounded Through Friction', desc: 'When an obstacle appears today, keep your breathing and response composed.' },
-        { title: 'Close One Lingering Task', desc: 'Take an unfinished item that has been waiting and finish it cleanly today.' },
-        { title: 'Take a Crisp Cold-Water or Air Reset', desc: 'Use a brief physical reset today to sharpen focus and steadiness.' }
+        { id: 'w1', title: 'Tackle the Hardest Task First', desc: 'Begin your next work block with the task you most want to avoid for 25 focused minutes.' },
+        { id: 'w2', title: 'Finish a Training Block', desc: 'Complete a deliberate workout, run, or brisk 30-minute walk without cutting it short.' },
+        { id: 'w3', title: 'Close a Lingering Task', desc: 'Pick one unfinished item that has been waiting for days and finish it completely.' },
+        { id: 'w4', title: 'Silence Distractions', desc: 'Mute non-essential notifications and close extra tabs for a full 45-minute focus sprint.' },
+        { id: 'w5', title: 'Steady Posture Under Stress', desc: 'Notice tension in your body during a busy moment and intentionally reset your posture.' },
+        { id: 'w6', title: 'Keep Your Morning Alarm', desc: 'Get up on your first alarm today without hitting snooze.' },
+        { id: 'w7', title: 'Two-Minute Action Rule', desc: 'Do one uncomfortable or boring task immediately instead of postponing it.' },
+        { id: 'w8', title: 'Endurance Breathing Reset', desc: 'Take 10 slow, controlled breaths before stepping into a demanding task.' },
+        { id: 'w9', title: 'Protect Your Energy Window', desc: 'Guard your strongest hour today for high-effort work rather than reactive chores.' },
+        { id: 'w10', title: 'Cold-Water or Fresh-Air Reset', desc: 'Use a brief physical reset—cold splash or brisk outdoor air—to sharpen resolve.' }
       ],
       Magician: [
-        { title: 'Trace a Habit to Its Trigger', desc: 'Pick a recurring habit and identify what cue reliably sets it in motion.' },
-        { title: 'Learn One Concept From First Principles', desc: 'Spend 20 minutes understanding a topic at its root and state it in plain words.' },
-        { title: 'Simplify a Multi-Step Routine', desc: 'Remove an unnecessary step from a regular task to make it cleaner.' },
-        { title: 'Pause Before Reacting', desc: 'Take a deliberate breath and reflect briefly before replying to a charged prompt.' },
-        { title: 'Compare Options Before Committing', desc: 'Weigh practical trade-offs clearly before making a choice today.' },
-        { title: 'Record One Sharp Observation', desc: 'Write down a concise insight about how your routines or decisions played out today.' }
+        { id: 'm1', title: 'Spot a Habit Trigger', desc: 'Pick one recurring habit today and identify the exact cue that starts it.' },
+        { id: 'm2', title: 'Simplify a Routine', desc: 'Remove one unnecessary step from a daily task so it runs cleaner and faster.' },
+        { id: 'm3', title: 'Learn From First Principles', desc: 'Spend 20 minutes studying one concept at its root and summarize it in two sentences.' },
+        { id: 'm4', title: 'Pause Before Reacting', desc: 'Take a five-second pause before answering any frustrating message or comment today.' },
+        { id: 'm5', title: 'Weigh Trade-Offs Clearly', desc: 'Before making a decision today, note what you gain and what you give up.' },
+        { id: 'm6', title: 'Write One Sharp Insight', desc: 'Capture a concise observation about what worked well in your day and why.' },
+        { id: 'm7', title: 'Read Without Skimming', desc: 'Spend 15 minutes reading something substantial with zero tab-switching.' },
+        { id: 'm8', title: 'Audit One Recurring Expense', desc: 'Review one subscription or habit cost and decide intentionally if it earns its keep.' },
+        { id: 'm9', title: 'Ask One Better Question', desc: 'In a conversation or problem today, ask a clarifying "why" or "how" before offering advice.' },
+        { id: 'm10', title: 'Map Tomorrow in 3 Lines', desc: 'Reduce tomorrow’s plan to three clear, realistic lines before ending the day.' }
       ],
       Lover: [
-        { title: 'Give Unhurried Attention', desc: 'Spend 15 minutes fully present with someone important, with your phone put away.' },
-        { title: 'Eat One Meal Without Screens', desc: 'Enjoy a meal today without phones or TV, noticing taste, warmth, and fullness.' },
-        { title: 'Express Specific Gratitude', desc: 'Tell someone directly what specific action or quality of theirs you appreciate.' },
-        { title: 'Release Tension With Slow Breath', desc: 'Take two unhurried minutes today to relax your jaw, shoulders, and breathing.' },
-        { title: 'Step Into Natural Light or Fresh Air', desc: 'Spend 15 minutes outdoors today to recharge with calm energy.' },
-        { title: 'Make One Space More Welcoming', desc: 'Tidy a corner or put on music you love to make your surroundings feel warm and calm.' }
+        { id: 'l1', title: 'Give Unhurried Attention', desc: 'Spend 15 minutes fully present with someone important, with your phone out of reach.' },
+        { id: 'l2', title: 'Eat One Meal Screen-Free', desc: 'Enjoy a meal today without phones or TV—notice taste, pace, and fullness.' },
+        { id: 'l3', title: 'Express Specific Gratitude', desc: 'Tell someone directly one specific thing about them that you genuinely appreciate.' },
+        { id: 'l4', title: 'Step Into Natural Light', desc: 'Spend 15 unhurried minutes outdoors today paying attention to air and surroundings.' },
+        { id: 'l5', title: 'Release Jaw & Shoulder Tension', desc: 'Take two quiet minutes to soften your jaw, drop your shoulders, and breathe slowly.' },
+        { id: 'l6', title: 'Make One Corner Inviting', desc: 'Add warmth to a space—tidy it, adjust the light, or play music you truly enjoy.' },
+        { id: 'l7', title: 'Check In Without an Agenda', desc: 'Send a short, genuine message to a friend or family member just to see how they are.' },
+        { id: 'l8', title: 'Savor a Small Ritual', desc: 'Slow down for your coffee, tea, or shower today and experience it fully.' },
+        { id: 'l9', title: 'Listen Without Interrupting', desc: 'Let someone finish their full thought today before replying with your own.' },
+        { id: 'l10', title: 'Rest Without Guilt', desc: 'Take 20 minutes of deliberate rest today with no productivity goal attached.' }
       ]
     };
 
-    let isAnimatingHandoff = false;
-    let toastTimeout = null;
-
-    function toDateKey(dt) {
-      const y = dt.getFullYear();
-      const m = String(dt.getMonth() + 1).padStart(2, '0');
-      const d = String(dt.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function parseDateKey(key) {
-      const [y, m, d] = String(key || '').split('-').map(Number);
-      if (!y || !m || !d) return new Date();
-      return new Date(y, m - 1, d, 12, 0, 0);
+    function formatShortDate(key) {
+      if (!key) return '';
+      const [y, m, d] = key.split('-').map(Number);
+      if (!y || !m || !d) return '';
+      return new Date(y, m - 1, d, 12).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     }
 
-    function addDays(dt, delta) {
-      const copy = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate(), 12, 0, 0);
-      copy.setDate(copy.getDate() + delta);
-      return copy;
+    function addDaysToKey(key, delta) {
+      const [y, m, d] = key.split('-').map(Number);
+      const dt = new Date(y, m - 1, d, 12);
+      dt.setDate(dt.getDate() + delta);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
     }
 
-    function formatDateLabel(key) {
-      return parseDateKey(key).toLocaleDateString('en-US', {
-        weekday: 'short',
-        month: 'short',
-        day: 'numeric'
-      });
-    }
-
-    function getArchetypeIcon(arch, cls = 'w-4 h-4') {
-      const st = ARCHETYPE_STYLES[arch] || ARCHETYPE_STYLES.King;
+    function archIcon(arch, cls = 'w-4 h-4') {
+      const col = (ARCH_META[arch] || ARCH_META.King).color;
       switch (arch) {
         case 'King':
-          return `<svg class="${cls} shrink-0 ${st.textClass}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M3 15h14l1.5-8-4.5 3.5L10 5l-4 5.5L1.5 7 3 15z" />
-            <line x1="3" y1="17.5" x2="17" y2="17.5" />
-          </svg>`;
+          return `<svg class="${cls} shrink-0" style="color:${col}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" aria-hidden="true"><path d="M3 14.5h14l1.5-7.5-4.5 3.2L10 4.5 6 10.2 1.5 7 3 14.5z"/><line x1="3" y1="17" x2="17" y2="17"/></svg>`;
         case 'Warrior':
-          return `<svg class="${cls} shrink-0 ${st.textClass}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <polygon points="10,2 17,6 15,14 10,18 5,14 3,6" />
-            <line x1="10" y1="5" x2="10" y2="15" />
-          </svg>`;
+          return `<svg class="${cls} shrink-0" style="color:${col}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" aria-hidden="true"><polygon points="10,2.2 16.8,6 15,13.8 10,17.8 5,13.8 3.2,6"/><line x1="10" y1="5.5" x2="10" y2="14.5"/></svg>`;
         case 'Magician':
-          return `<svg class="${cls} shrink-0 ${st.textClass}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <polygon points="10,2.5 17.5,10 10,17.5 2.5,10" />
-            <circle cx="10" cy="10" r="2.5" />
-          </svg>`;
-        case 'Lover':
+          return `<svg class="${cls} shrink-0" style="color:${col}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><polygon points="10,2.5 17.5,10 10,17.5 2.5,10"/><circle cx="10" cy="10" r="2.2"/></svg>`;
         default:
-          return `<svg class="${cls} shrink-0 ${st.textClass}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="10" cy="10" r="7" />
-            <path d="M10 13.5s-3.5-2.2-3.5-4.7a2 2 0 0 1 3.5-1.3 2 2 0 0 1 3.5 1.3c0 2.5-3.5 4.7-3.5 4.7z" />
-          </svg>`;
+          return `<svg class="${cls} shrink-0" style="color:${col}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 13.4s-3.4-2.1-3.4-4.5a1.9 1.9 0 0 1 3.4-1.2 1.9 1.9 0 0 1 3.4 1.2c0 2.4-3.4 4.5-3.4 4.5z"/></svg>`;
       }
     }
 
-    function getGreenCheckCircle(sizeCls = 'w-4 h-4') {
-      return `<span class="${sizeCls} rounded-full bg-[#16A34A] text-white inline-flex items-center justify-center shrink-0" aria-hidden="true">
-        <svg class="w-2.5 h-2.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5">
-          <path d="M2.2 6.2l2.5 2.5 5.1-5.2" />
-        </svg>
+    function greenCheckCircle(sizeCls = 'w-4 h-4') {
+      return `<span class="${sizeCls} rounded-full inline-flex items-center justify-center shrink-0" style="background-color:var(--accent-green);color:var(--accent-green-ink);" aria-hidden="true">
+        <svg class="w-2.5 h-2.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.2l2.5 2.5 5.1-5.2"/></svg>
       </span>`;
     }
 
-    function getDominantArchetype(scores) {
-      let top = ARCHETYPES[0];
-      let topVal = -Infinity;
-      for (const a of ARCHETYPES) {
-        const v = Number(scores?.[a] ?? 0);
-        if (v > topVal) {
-          topVal = v;
-          top = a;
-        }
-      }
-      return top;
-    }
-
-    function computeBeltState(completedTotal) {
-      const safeTotal = Math.max(0, Number(completedTotal || 0));
-      const maxIdx = BELTS.length - 1;
-      const beltIndex = Math.min(maxIdx, Math.floor(safeTotal / CHALLENGES_PER_BELT));
-      const isTopBelt = beltIndex === maxIdx;
-      const stepCount = isTopBelt
-        ? Math.min(CHALLENGES_PER_BELT, safeTotal - beltIndex * CHALLENGES_PER_BELT)
-        : safeTotal % CHALLENGES_PER_BELT;
-      const fillPct = Math.min(100, Math.round((stepCount / CHALLENGES_PER_BELT) * 100));
-
-      return {
-        belt: BELTS[beltIndex],
-        beltIndex,
-        isTopBelt,
-        stepCount,
-        fillPct,
-        completedTotal: safeTotal
-      };
-    }
-
-    function generateChallengePlan(startKey, scores, cycleSeed = 1) {
-      const sumScores = ARCHETYPES.reduce((acc, a) => acc + Math.max(1, Number(scores?.[a] ?? 9)), 0);
-      const weights = {};
-      ARCHETYPES.forEach((a) => {
-        weights[a] = Math.max(1, Number(scores?.[a] ?? 9)) / sumScores;
-      });
-
-      const cursors = { King: 0, Warrior: 0, Magician: 0, Lover: 0 };
-      const startDt = parseDateKey(startKey);
-      const result = [];
-
-      for (let i = 0; i < GENERATED_DAYS; i++) {
-        let arch = ARCHETYPES[i % ARCHETYPES.length];
-        if (i % 2 === 1) {
-          const r = (((i * 0.61803398875 + cycleSeed * 0.41) % 1) + 1) % 1;
-          let acc = 0;
-          for (const candidate of ARCHETYPES) {
-            acc += weights[candidate];
-            if (r <= acc) {
-              arch = candidate;
-              break;
-            }
-          }
-        }
-
-        const pool = CHALLENGE_POOL[arch];
-        const item = pool[(cursors[arch] + cycleSeed) % pool.length];
-        cursors[arch] += 1;
-
-        result.push({
-          day: i + 1,
-          dateKey: toDateKey(addDays(startDt, i)),
-          archetype: arch,
-          title: item.title,
-          description: item.desc,
-          status: 'Open',
-          completedAt: null,
-          note: ''
-        });
-      }
-
-      return result;
-    }
-
-    function createFreshState() {
-      const todayKey = toDateKey(new Date());
-      const baseScores = { King: 9, Warrior: 9, Magician: 9, Lover: 9 };
-
+    function defaultState() {
+      const tk = todayKey();
       return {
         testCompleted: false,
-        profileVersion: 1,
-        startDate: todayKey,
-        lastCalibratedDate: null,
-        answers: {}, // Starts strictly unmarked
-        scores: baseScores,
-        challenges: generateChallengePlan(todayKey, baseScores, 1),
+        lastTestDate: null,
+        answers: {},
+        scores: { King: 0, Warrior: 0, Magician: 0, Lover: 0 },
+        revealed: [], // Gym-style revealed/acted items: { seq, bankId, archetype, title, desc, status: 'Open'|'Done'|'Skipped', note, actedDate }
+        nextSeq: 1,
+        usedBankIds: [],
         ui: {
           activeTab: 'home',
-          filterMode: 'All',
-          viewMonth: todayKey.slice(0, 7),
-          selectedDate: todayKey,
+          filter: 'All',
+          viewMonth: tk.slice(0, 7),
           fontIndex: 0,
-          themeMode: 'Dark'
+          theme: 'dark'
         }
       };
     }
 
-    function loadPersistedState() {
-      const fallback = createFreshState();
+    function loadState() {
+      const base = defaultState();
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return fallback;
+        if (!raw) return base;
         const parsed = JSON.parse(raw);
-        if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.challenges) || parsed.challenges.length === 0) {
-          return fallback;
-        }
+        if (!parsed || typeof parsed !== 'object') return base;
         return {
-          ...fallback,
+          ...base,
           ...parsed,
-          scores: { ...fallback.scores, ...(parsed.scores || {}) },
-          answers: parsed.testCompleted && parsed.answers && typeof parsed.answers === 'object' ? parsed.answers : {},
-          ui: {
-            ...fallback.ui,
-            ...(parsed.ui || {}),
-            activeTab: ['home', 'calendar', 'test', 'help'].includes(parsed.ui?.activeTab) ? parsed.ui.activeTab : 'home',
-            filterMode: 'All',
-            themeMode: parsed.ui?.themeMode === 'Light' ? 'Light' : 'Dark'
-          }
+          scores: { ...base.scores, ...(parsed.scores || {}) },
+          answers: parsed.answers && typeof parsed.answers === 'object' ? parsed.answers : {},
+          revealed: Array.isArray(parsed.revealed) ? parsed.revealed : [],
+          usedBankIds: Array.isArray(parsed.usedBankIds) ? parsed.usedBankIds : [],
+          ui: { ...base.ui, ...(parsed.ui || {}), filter: 'All' }
         };
-      } catch (err) {
-        console.error('Error loading localStorage:', err);
-        return fallback;
+      } catch (e) {
+        console.error('Failed to load state:', e);
+        return base;
       }
     }
 
-    let appState = loadPersistedState();
+    let state = loadState();
+    let toastTimer = null;
+    let animating = false;
 
-    function persistState() {
+    function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (err) {
-        console.error('Error saving to localStorage:', err);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Failed to save state:', e);
       }
     }
 
-    function isLightTheme() {
-      return appState.ui.themeMode === 'Light';
-    }
-
-    function notifyUser(message, tone = 'info') {
-      const wrap = document.getElementById('status-banner');
-      const box = document.getElementById('status-banner-inner');
-      const txt = document.getElementById('status-banner-text');
-
-      txt.textContent = message;
-      box.className = 'rounded-full px-4 py-2 text-xs sm:text-sm font-semibold border flex items-center justify-between gap-3 borg-transition ' + (
-        tone === 'success'
-          ? 'bg-emerald-950 text-emerald-100 border-emerald-500/50'
-          : 'bg-slate-900 text-slate-100 border-amber-400/45'
-      );
+    function showToast(msg) {
+      const wrap = document.getElementById('toast-wrap');
+      document.getElementById('toast-text').textContent = msg;
       wrap.classList.remove('hidden');
-
-      if (toastTimeout) clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => wrap.classList.add('hidden'), 3200);
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => wrap.classList.add('hidden'), 2600);
     }
 
-    document.getElementById('status-banner-close').addEventListener('click', () => {
-      document.getElementById('status-banner').classList.add('hidden');
-    });
+    document.getElementById('toast-dismiss').onclick = () => {
+      document.getElementById('toast-wrap').classList.add('hidden');
+    };
 
-    function getActiveAndPreviousChallenges() {
-      let currentIdx = appState.challenges.findIndex((c) => c.status === 'Open');
-      if (currentIdx === -1) {
-        currentIdx = appState.challenges.length - 1;
-      }
-      const currentChallenge = appState.challenges[currentIdx];
-      const prevIdx = currentIdx > 0 ? currentIdx - 1 : currentIdx;
-      const previousChallenge = appState.challenges[prevIdx];
-      return { currentChallenge, previousChallenge };
-    }
-
-    function handleCurrentChallengeMarkDone(dateKey, noteText) {
-      if (isAnimatingHandoff) return;
-      const target = appState.challenges.find((c) => c.dateKey === dateKey);
-      if (!target) return;
-
-      const cleanedNote = String(noteText || '').trim();
-      const cardEl = document.getElementById('current-challenge-card');
-      const prevCardEl = document.getElementById('previous-challenge-card');
-
-      isAnimatingHandoff = true;
-      cardEl.classList.remove('borg-flip-enter');
-      cardEl.classList.add('borg-flip-handoff');
-
-      setTimeout(() => {
-        target.status = 'Done';
-        target.completedAt = new Date().toISOString();
-        if (cleanedNote.length > 0) {
-          target.note = cleanedNote;
+    function getDominantArchetype() {
+      const s = state.scores;
+      let best = 'King';
+      let max = -1;
+      for (const a of ARCHETYPES) {
+        const val = Number(s[a] || 0);
+        if (val > max) {
+          max = val;
+          best = a;
         }
-
-        const noteField = document.getElementById('current-challenge-note');
-        if (noteField) noteField.value = '';
-
-        persistState();
-        renderAll();
-
-        cardEl.classList.remove('borg-flip-handoff');
-        cardEl.classList.add('borg-flip-enter');
-        prevCardEl.classList.remove('borg-flip-handoff');
-        prevCardEl.classList.add('borg-flip-enter');
-
-        setTimeout(() => {
-          cardEl.classList.remove('borg-flip-enter');
-          prevCardEl.classList.remove('borg-flip-enter');
-          isAnimatingHandoff = false;
-        }, 240);
-
-        notifyUser(`Day ${target.day} marked done.`, 'success');
-      }, 220);
+      }
+      return best;
     }
 
-    function toggleChallengeStatus(dateKey, optionalNote = null) {
-      const ch = appState.challenges.find((c) => c.dateKey === dateKey);
-      if (!ch) return;
+    function getGrowthArchetypes() {
+      const s = state.scores;
+      const minVal = Math.min(...ARCHETYPES.map((a) => Number(s[a] || 0)));
+      return ARCHETYPES.filter((a) => Number(s[a] || 0) === minVal);
+    }
 
-      if (ch.status === 'Done') {
-        ch.status = 'Open';
-        ch.completedAt = null;
-        persistState();
+    function getBeltInfo() {
+      const doneCount = state.revealed.filter((c) => c.status === 'Done').length;
+      const maxIdx = BELTS.length - 1;
+      const idx = Math.min(maxIdx, Math.floor(doneCount / CHALLENGES_PER_BELT));
+      const isTop = idx === maxIdx;
+      const inBelt = isTop ? Math.min(CHALLENGES_PER_BELT, doneCount - idx * CHALLENGES_PER_BELT) : doneCount % CHALLENGES_PER_BELT;
+      return {
+        belt: BELTS[idx],
+        idx,
+        isTop,
+        inBelt,
+        doneCount,
+        pct: Math.round((inBelt / CHALLENGES_PER_BELT) * 100)
+      };
+    }
+
+    // Weighted picker prioritizing lowest-scoring (growth) archetypes
+    function pickNextArchetype() {
+      const weights = {};
+      let total = 0;
+      for (const a of ARCHETYPES) {
+        const raw = state.testCompleted ? Number(state.scores[a] || 0) : 9;
+        // Invert score (max 15) so lower scores receive higher challenge weight
+        const w = Math.max(1, 17 - raw);
+        weights[a] = w;
+        total += w;
+      }
+      let r = Math.random() * total;
+      for (const a of ARCHETYPES) {
+        r -= weights[a];
+        if (r <= 0) return a;
+      }
+      return ARCHETYPES[0];
+    }
+
+    function revealNextChallenge() {
+      const arch = pickNextArchetype();
+      const pool = CHALLENGE_BANK[arch];
+      const available = pool.filter((item) => !state.usedBankIds.includes(item.id));
+      const chosenPool = available.length > 0 ? available : pool;
+      const picked = chosenPool[Math.floor(Math.random() * chosenPool.length)];
+
+      if (!state.usedBankIds.includes(picked.id)) {
+        state.usedBankIds.push(picked.id);
+      }
+
+      const entry = {
+        seq: state.nextSeq++,
+        bankId: picked.id,
+        archetype: arch,
+        title: picked.title,
+        desc: picked.desc,
+        status: 'Open',
+        note: '',
+        actedDate: null
+      };
+      state.revealed.push(entry);
+      saveState();
+      return entry;
+    }
+
+    // Ensure there is always ONE active (most recent Open) challenge on Home once started
+    function getHomeCurrentChallenge() {
+      const last = state.revealed[state.revealed.length - 1];
+      if (!last || last.status !== 'Open') {
+        return revealNextChallenge();
+      }
+      return last;
+    }
+
+    function getHomePreviousChallenge() {
+      if (state.revealed.length < 2) return null;
+      return state.revealed[state.revealed.length - 2];
+    }
+
+    function applyAppearance() {
+      const font = FONT_CYCLE[state.ui.fontIndex] || FONT_CYCLE[0];
+      document.documentElement.style.setProperty('--borg-font-scale', String(font.scale));
+      document.getElementById('font-cycle-label').textContent = font.label;
+
+      const isLight = state.ui.theme === 'light';
+      document.documentElement.classList.toggle('theme-light', isLight);
+
+      document.getElementById('theme-icon').innerHTML = isLight
+        ? `<svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16.5 12.8A7 7 0 0 1 7.2 3.5a7 7 0 1 0 9.3 9.3z"/></svg>`
+        : `<svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="10" cy="10" r="3.6"/><path d="M10 2.2v1.8M10 16v1.8M2.2 10H4M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M15.5 4.5l-1.3 1.3M5.8 14.2l-1.3 1.3"/></svg>`;
+    }
+
+    function renderHeader() {
+      const dom = getDominantArchetype();
+      const beltInfo = getBeltInfo();
+      document.getElementById('header-archetype').innerHTML = state.testCompleted
+        ? `${archIcon(dom, 'w-3.5 h-3.5')}<span>${dom}</span>`
+        : `<span class="muted-ink">Unset</span>`;
+
+      const circle = document.getElementById('header-belt-circle');
+      circle.textContent = beltInfo.belt.short;
+      circle.title = `${beltInfo.belt.label} Belt`;
+      circle.style.backgroundColor = beltInfo.belt.bg;
+      circle.style.color = beltInfo.belt.ink;
+      circle.style.border = `2px solid ${beltInfo.belt.border}`;
+    }
+
+    function buildChallengeCardHTML(item, opts = {}) {
+      const { isCurrentHome = false, showDate = false, prefixLabel = '' } = opts;
+      const isDone = item.status === 'Done';
+      const isSkipped = item.status === 'Skipped';
+      const dateStr = showDate && item.actedDate ? formatShortDate(item.actedDate) : '';
+
+      return `
+        <article class="tonal-card p-4 space-y-2.5" data-card-seq="${item.seq}">
+          ${prefixLabel ? `<div class="muted-ink text-[11px] font-bold uppercase tracking-wider">${prefixLabel}</div>` : ''}
+          <div class="space-y-1">
+            <h3 class="text-base font-extrabold leading-snug">
+              ${item.title}
+              <span class="inline-flex items-center gap-1 ml-1.5 align-middle font-bold text-xs muted-ink whitespace-nowrap">
+                ${archIcon(item.archetype, 'w-3.5 h-3.5')}
+                <span>#${item.seq}</span>
+                ${dateStr ? `<span>&middot; ${dateStr}</span>` : ''}
+              </span>
+            </h3>
+            <p class="muted-ink text-sm leading-relaxed">${item.desc}</p>
+          </div>
+
+          <div class="flex items-center gap-2 pt-0.5">
+            <input
+              type="text"
+              value="${(item.note || '').replace(/"/g, '&quot;')}"
+              placeholder="Write a brief optional note..."
+              aria-label="Optional note for challenge #${item.seq}"
+              data-note-seq="${item.seq}"
+              class="borg-input flex-1 min-w-0 rounded-full px-3.5 py-2 text-xs"
+            />
+            <button
+              type="button"
+              data-skip-seq="${item.seq}"
+              data-home-current="${isCurrentHome ? '1' : '0'}"
+              class="shrink-0 px-3 py-2 rounded-full text-xs font-bold cursor-pointer borg-ease ${
+                isSkipped ? 'opacity-100' : 'tonal-btn opacity-85 hover:opacity-100'
+              }"
+              style="${isSkipped ? 'background-color:var(--accent-amber-bg);color:var(--accent-amber);' : ''}"
+            >
+              ${isSkipped ? 'Skipped' : 'Skip'}
+            </button>
+            <button
+              type="button"
+              data-done-seq="${item.seq}"
+              data-home-current="${isCurrentHome ? '1' : '0'}"
+              class="shrink-0 px-3.5 py-2 rounded-full text-xs font-extrabold inline-flex items-center gap-1 cursor-pointer borg-ease ${
+                isDone ? 'btn-done' : 'tonal-btn'
+              }"
+            >
+              ${isDone
+                ? `<svg class="w-3.5 h-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.2l3 3 6-6.2"/></svg><span>Done</span>`
+                : `<span>Done</span>`}
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function wireChallengeCardEvents(container) {
+      container.querySelectorAll('button[data-done-seq]').forEach((btn) => {
+        btn.onclick = () => {
+          const seq = Number(btn.dataset.doneSeq);
+          const isCurrentHome = btn.dataset.homeCurrent === '1';
+          const noteInput = container.querySelector(`input[data-note-seq="${seq}"]`);
+          const noteVal = noteInput ? noteInput.value.trim() : '';
+          actOnChallenge(seq, 'Done', noteVal, isCurrentHome);
+        };
+      });
+
+      container.querySelectorAll('button[data-skip-seq]').forEach((btn) => {
+        btn.onclick = () => {
+          const seq = Number(btn.dataset.skipSeq);
+          const isCurrentHome = btn.dataset.homeCurrent === '1';
+          const noteInput = container.querySelector(`input[data-note-seq="${seq}"]`);
+          const noteVal = noteInput ? noteInput.value.trim() : '';
+          actOnChallenge(seq, 'Skipped', noteVal, isCurrentHome);
+        };
+      });
+    }
+
+    function actOnChallenge(seq, targetAction, noteVal, isCurrentHome) {
+      const item = state.revealed.find((c) => c.seq === seq);
+      if (!item || animating) return;
+
+      const doUpdate = () => {
+        if (noteVal !== undefined) item.note = noteVal;
+
+        if (isCurrentHome) {
+          item.status = targetAction;
+          item.actedDate = todayKey();
+          revealNextChallenge();
+          showToast(targetAction === 'Done' ? `Challenge #${seq} marked Done.` : `Challenge #${seq} skipped.`);
+        } else {
+          // On Previous/Calendar: toggling same state reopens (Undone); never deletes
+          if (item.status === targetAction) {
+            item.status = 'Open';
+            showToast(`Challenge #${seq} reopened.`);
+          } else {
+            item.status = targetAction;
+            item.actedDate = todayKey();
+            showToast(targetAction === 'Done' ? `Challenge #${seq} marked Done.` : `Challenge #${seq} marked Skipped.`);
+          }
+        }
+        saveState();
         renderAll();
-        notifyUser(`Day ${ch.day} reopened.`, 'info');
+      };
+
+      if (isCurrentHome) {
+        const card = document.querySelector(`#home-current-wrap article`);
+        if (card) {
+          animating = true;
+          card.classList.add('anim-out');
+          setTimeout(() => {
+            doUpdate();
+            const newCard = document.querySelector(`#home-current-wrap article`);
+            if (newCard) {
+              newCard.classList.add('anim-in');
+              setTimeout(() => {
+                newCard.classList.remove('anim-in');
+                animating = false;
+              }, 220);
+            } else {
+              animating = false;
+            }
+          }, 200);
+          return;
+        }
+      }
+      doUpdate();
+    }
+
+    function renderHome() {
+      const firstEntry = document.getElementById('first-entry-card');
+      firstEntry.classList.toggle('hidden', state.testCompleted);
+
+      // Belt Path
+      const beltInfo = getBeltInfo();
+      document.getElementById('belt-counter').textContent = `${beltInfo.inBelt}/${CHALLENGES_PER_BELT}`;
+      document.getElementById('belt-bar-wrap').setAttribute('aria-valuenow', String(beltInfo.inBelt));
+      document.getElementById('belt-bar-fill').style.width = `${beltInfo.pct}%`;
+      document.getElementById('belt-sentence').textContent = beltInfo.belt.copy;
+
+      document.getElementById('belt-circles-row').innerHTML = BELTS.map((b, i) => {
+        const isActive = i === beltInfo.idx;
+        const isPast = i < beltInfo.idx;
+        return `
+          <div class="flex flex-col items-center justify-center py-1 ${isActive ? 'opacity-100 scale-105' : isPast ? 'opacity-75' : 'opacity-40'} borg-ease">
+            <div
+              class="w-11 h-11 rounded-full flex items-center justify-center text-[10px] font-extrabold leading-none"
+              style="background:${b.bg};color:${b.ink};border:2px solid ${isActive ? 'var(--accent-amber)' : b.border};"
+            >
+              ${b.label}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Weekly Strip (Sun -> Sat)
+      const tk = todayKey();
+      const [ty, tm, td] = tk.split('-').map(Number);
+      const todayDt = new Date(ty, tm - 1, td, 12);
+      const sundayKey = addDaysToKey(tk, -todayDt.getDay());
+      const satKey = addDaysToKey(sundayKey, 6);
+      document.getElementById('week-range').textContent = `${formatShortDate(sundayKey)} – ${formatShortDate(satKey)}`;
+
+      const doneDates = new Set(state.revealed.filter((c) => c.status === 'Done' && c.actedDate).map((c) => c.actedDate));
+      const letters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+      let stripHTML = '';
+      for (let i = 0; i < 7; i++) {
+        const dk = addDaysToKey(sundayKey, i);
+        const dayNum = Number(dk.split('-')[2]);
+        const isToday = dk === tk;
+        const hasDone = doneDates.has(dk);
+        stripHTML += `
+          <div class="tonal-sub rounded-2xl py-2 flex flex-col items-center gap-1" style="${isToday ? 'box-shadow: inset 0 0 0 1.5px var(--accent-amber);' : ''}">
+            <span class="text-xs font-bold ${isToday ? '' : 'muted-ink'}" style="${isToday ? 'color:var(--accent-amber);' : ''}">${letters[i]}</span>
+            <span class="text-sm font-extrabold leading-none">${dayNum}</span>
+            ${hasDone ? greenCheckCircle('w-4 h-4') : `<span class="w-4 h-4"></span>`}
+          </div>
+        `;
+      }
+      document.getElementById('week-strip-grid').innerHTML = stripHTML;
+
+      // Current Active Challenge
+      const current = getHomeCurrentChallenge();
+      const curWrap = document.getElementById('home-current-wrap');
+      curWrap.innerHTML = buildChallengeCardHTML(current, { isCurrentHome: true, showDate: false });
+      wireChallengeCardEvents(curWrap);
+
+      // Previous Challenge (most recently acted)
+      const prev = getHomePreviousChallenge();
+      const prevWrap = document.getElementById('home-previous-wrap');
+      if (prev) {
+        prevWrap.innerHTML = buildChallengeCardHTML(prev, { isCurrentHome: false, showDate: true, prefixLabel: 'Previous' });
+        wireChallengeCardEvents(prevWrap);
       } else {
-        ch.status = 'Done';
-        ch.completedAt = new Date().toISOString();
-        if (typeof optionalNote === 'string' && optionalNote.trim().length > 0) {
-          ch.note = optionalNote.trim();
+        prevWrap.innerHTML = '';
+      }
+
+      renderRadar();
+    }
+
+    function renderRadar() {
+      const svg = document.getElementById('radar-svg');
+      const pills = document.getElementById('radar-pills');
+      const isLight = state.ui.theme === 'light';
+
+      // Combine base test scores + done challenge bonuses
+      const totals = { ...state.scores };
+      for (const c of state.revealed) {
+        if (c.status === 'Done') totals[c.archetype] = Number(totals[c.archetype] || 0) + 1;
+      }
+
+      const cx = 160, cy = 125, maxR = 82;
+      const maxVal = Math.max(15, ...ARCHETYPES.map((a) => Number(totals[a] || 0)));
+      const angles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
+      const pt = (ang, r) => ({ x: cx + Math.cos(ang) * r, y: cy + Math.sin(ang) * r });
+
+      const outer = angles.map((a) => pt(a, maxR));
+      const mid = angles.map((a) => pt(a, maxR * 0.5));
+      const vals = ARCHETYPES.map((a, i) => pt(angles[i], Math.min(maxR, (Math.max(1.5, totals[a]) / maxVal) * maxR)));
+
+      const gridCol = isLight ? '#cbd5e1' : '#334155';
+      const inkCol = isLight ? '#111827' : '#f3f6fb';
+
+      svg.innerHTML = `
+        <polygon points="${outer.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" fill="none" stroke="${gridCol}" stroke-width="1.5"/>
+        <polygon points="${mid.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" fill="none" stroke="${gridCol}" stroke-width="1" stroke-dasharray="4 3"/>
+        <line x1="${outer[0].x}" y1="${outer[0].y}" x2="${outer[2].x}" y2="${outer[2].y}" stroke="${gridCol}" stroke-width="1"/>
+        <line x1="${outer[3].x}" y1="${outer[3].y}" x2="${outer[1].x}" y2="${outer[1].y}" stroke="${gridCol}" stroke-width="1"/>
+        <polygon points="${vals.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="2.2"/>
+        ${vals.map((p, i) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="${ARCH_META[ARCHETYPES[i]].color}"/>`).join('')}
+        <text x="${cx}" y="${cy - maxR - 10}" text-anchor="middle" fill="${inkCol}" font-size="12" font-weight="700">King</text>
+        <text x="${cx + maxR + 10}" y="${cy + 4}" text-anchor="start" fill="${inkCol}" font-size="12" font-weight="700">Warrior</text>
+        <text x="${cx}" y="${cy + maxR + 18}" text-anchor="middle" fill="${inkCol}" font-size="12" font-weight="700">Magician</text>
+        <text x="${cx - maxR - 10}" y="${cy + 4}" text-anchor="end" fill="${inkCol}" font-size="12" font-weight="700">Lover</text>
+      `;
+
+      pills.innerHTML = ARCHETYPES.map((a) => `
+        <div class="tonal-sub rounded-full px-3 py-1.5 flex items-center justify-between text-xs font-bold">
+          <span class="inline-flex items-center gap-1.5">${archIcon(a, 'w-3.5 h-3.5')}<span>${a}</span></span>
+          <span class="muted-ink">${Number(totals[a] || 0)}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderCalendar() {
+      const mKey = state.ui.viewMonth || todayKey().slice(0, 7);
+      const [y, m] = mKey.split('-').map(Number);
+      const title = new Date(y, m - 1, 1, 12).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      const daysInMonth = new Date(y, m, 0).getDate();
+      const firstDay = new Date(y, m - 1, 1, 12).getDay();
+      const tk = todayKey();
+
+      const doneByDate = new Set(state.revealed.filter((c) => c.status === 'Done' && c.actedDate).map((c) => c.actedDate));
+      let doneInMonth = 0;
+      const cells = [];
+
+      for (let i = 0; i < firstDay; i++) cells.push(`<div></div>`);
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dk = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const hasDone = doneByDate.has(dk);
+        if (hasDone) doneInMonth++;
+        const isToday = dk === tk;
+        cells.push(`
+          <div class="tonal-sub h-11 rounded-2xl flex flex-col items-center justify-center gap-0.5" style="${isToday ? 'box-shadow: inset 0 0 0 1.5px var(--accent-amber);' : ''}">
+            <span class="text-xs font-bold leading-none ${isToday ? '' : ''}" style="${isToday ? 'color:var(--accent-amber);' : ''}">${d}</span>
+            ${hasDone ? greenCheckCircle('w-3.5 h-3.5') : `<span class="w-3.5 h-3.5"></span>`}
+          </div>
+        `);
+      }
+
+      document.getElementById('cal-month-title').textContent = title;
+      document.getElementById('cal-month-sub').textContent = `${doneInMonth} day${doneInMonth === 1 ? '' : 's'} with Done`;
+      document.getElementById('cal-grid').innerHTML = cells.join('');
+
+      document.getElementById('cal-prev-btn').onclick = () => {
+        const dt = new Date(y, m - 2, 1, 12);
+        state.ui.viewMonth = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+        saveState();
+        renderCalendar();
+      };
+      document.getElementById('cal-next-btn').onclick = () => {
+        const dt = new Date(y, m, 1, 12);
+        state.ui.viewMonth = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+        saveState();
+        renderCalendar();
+      };
+
+      const filter = state.ui.filter || 'All';
+      document.getElementById('cal-filter-label').textContent = filter;
+      document.getElementById('cal-filter-btn').onclick = () => {
+        state.ui.filter = FILTER_CYCLE[(FILTER_CYCLE.indexOf(filter) + 1) % FILTER_CYCLE.length];
+        saveState();
+        renderCalendar();
+      };
+
+      // Show only acted challenges (or reopened ones that were already acted upon — never future)
+      const list = [...state.revealed]
+        .reverse()
+        .filter((c) => c.actedDate !== null)
+        .filter((c) => filter === 'All' || c.status === filter);
+
+      const listEl = document.getElementById('cal-history-list');
+      if (list.length === 0) {
+        listEl.innerHTML = `<div class="tonal-card p-5 text-center muted-ink text-sm">No ${filter === 'All' ? '' : filter.toLowerCase() + ' '}challenges yet.</div>`;
+      } else {
+        listEl.innerHTML = list.map((item) => buildChallengeCardHTML(item, { isCurrentHome: false, showDate: true })).join('');
+        wireChallengeCardEvents(listEl);
+      }
+    }
+
+    function renderTest() {
+      const answered = TEST_ITEMS.filter((q) => Number(state.answers[q.id]) >= 1 && Number(state.answers[q.id]) <= 5).length;
+      document.getElementById('test-progress-label').textContent = `${answered}/${TEST_ITEMS.length}`;
+
+      const resultCard = document.getElementById('test-result-card');
+      const submitBtn = document.getElementById('test-submit-btn');
+
+      if (state.testCompleted) {
+        const dom = getDominantArchetype();
+        const growth = getGrowthArchetypes();
+        resultCard.classList.remove('hidden');
+        document.getElementById('test-result-date').textContent = state.lastTestDate ? formatShortDate(state.lastTestDate) : '';
+        document.getElementById('test-result-dominant').innerHTML = `
+          <div class="muted-ink text-xs font-bold uppercase tracking-wider">Dominant Archetype</div>
+          <div class="flex items-center gap-2 text-2xl font-extrabold">${archIcon(dom, 'w-6 h-6')}<span>${dom}</span></div>
+          <p class="muted-ink text-sm">${ARCH_META[dom].desc}</p>
+        `;
+        document.getElementById('test-result-growth').innerHTML = `
+          <strong>Focus to strengthen:</strong> ${growth.join(' & ')} — your challenge queue is now weighted to build balance here first.
+        `;
+        document.getElementById('test-result-breakdown').innerHTML = ARCHETYPES.map((a) => {
+          const val = Number(state.scores[a] || 0);
+          const pct = Math.round((val / 15) * 100);
+          return `
+            <div class="tonal-sub rounded-2xl p-2.5 space-y-1">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="inline-flex items-center gap-1">${archIcon(a, 'w-3.5 h-3.5')}<span>${a}</span></span>
+                <span>${pct}%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:var(--bg-app);">
+                <div class="h-full rounded-full" style="width:${pct}%;background:${ARCH_META[a].color};"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        submitBtn.textContent = 'Reset Test';
+        submitBtn.className = 'tonal-btn w-full py-3.5 rounded-full text-sm font-extrabold cursor-pointer';
+      } else {
+        resultCard.classList.add('hidden');
+        submitBtn.textContent = 'Complete Test';
+        submitBtn.className = 'btn-amber w-full py-3.5 rounded-full text-sm font-extrabold cursor-pointer';
+      }
+
+      const wrap = document.getElementById('test-questions-wrap');
+      wrap.innerHTML = TEST_ITEMS.map((q, idx) => {
+        const picked = Number(state.answers[q.id]) || 0;
+        return `
+          <div class="tonal-sub rounded-2xl p-3.5 space-y-2.5">
+            <p class="text-sm font-semibold leading-relaxed"><span style="color:var(--accent-amber);" class="font-extrabold mr-1">${idx + 1}.</span>${q.text}</p>
+            <div class="grid grid-cols-5 gap-1.5" role="radiogroup" aria-label="Question ${idx + 1}">
+              ${[1, 2, 3, 4, 5].map((v) => `
+                <button
+                  type="button"
+                  data-qid="${q.id}"
+                  data-qval="${v}"
+                  aria-pressed="${picked === v}"
+                  class="py-2 rounded-full text-xs font-extrabold cursor-pointer borg-ease ${picked === v ? 'btn-amber' : ''}"
+                  style="${picked !== v ? 'background-color:var(--bg-card);color:var(--ink-primary);' : ''}"
+                >${v}</button>
+              `).join('')}
+            </div>
+            <div class="flex justify-between text-[11px] muted-ink px-1">
+              <span>Disagree</span><span>Neutral</span><span>Agree</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      wrap.querySelectorAll('button[data-qid]').forEach((btn) => {
+        btn.onclick = () => {
+          state.answers[btn.dataset.qid] = Number(btn.dataset.qval);
+          document.getElementById('test-error-msg').classList.add('hidden');
+          saveState();
+          renderTest();
+        };
+      });
+    }
+
+    document.getElementById('test-submit-btn').onclick = () => {
+      const errEl = document.getElementById('test-error-msg');
+      if (!state.testCompleted) {
+        const missing = TEST_ITEMS.filter((q) => !(Number(state.answers[q.id]) >= 1 && Number(state.answers[q.id]) <= 5));
+        if (missing.length > 0) {
+          errEl.textContent = `Please answer all ${TEST_ITEMS.length} statements (${TEST_ITEMS.length - missing.length}/${TEST_ITEMS.length} done).`;
+          errEl.classList.remove('hidden');
+          return;
         }
-        persistState();
+        errEl.classList.add('hidden');
+        const nextScores = { King: 0, Warrior: 0, Magician: 0, Lover: 0 };
+        TEST_ITEMS.forEach((q) => {
+          nextScores[q.archetype] += Number(state.answers[q.id]);
+        });
+        state.scores = nextScores;
+        state.testCompleted = true;
+        state.lastTestDate = todayKey();
+        saveState();
         renderAll();
-        notifyUser(`Day ${ch.day} marked done.`, 'success');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('Test completed. Review your result below.');
+      } else {
+        state.testCompleted = false;
+        state.answers = {};
+        state.scores = { King: 0, Warrior: 0, Magician: 0, Lover: 0 };
+        saveState();
+        renderAll();
+        showToast('Test reset. Ready to retake.');
       }
-    }
+    };
 
-    function applyThemeAndTypography() {
-      const fontSpec = FONT_CYCLE[appState.ui.fontIndex] || FONT_CYCLE[0];
-      document.documentElement.style.setProperty('--borg-font-scale', String(fontSpec.scale));
-      document.getElementById('font-cycle-value').textContent = fontSpec.label;
+    document.getElementById('test-go-home-btn').onclick = () => switchTab('home');
+    document.getElementById('first-entry-go-test').onclick = () => switchTab('test');
 
-      const light = isLightTheme();
+    document.getElementById('font-cycle-btn').onclick = () => {
+      state.ui.fontIndex = (state.ui.fontIndex + 1) % FONT_CYCLE.length;
+      saveState();
+      applyAppearance();
+    };
 
-      // Sun icon in dark mode (switch to light); Moon icon in light mode (switch to dark)
-      document.getElementById('theme-cycle-icon').innerHTML = light
-        ? `<svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M16.5 12.8A7 7 0 0 1 7.2 3.5a7 7 0 1 0 9.3 9.3z"/></svg>`
-        : `<svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="4"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M15.7 4.3l-1.4 1.4M5.7 14.3l-1.4 1.4"/></svg>`;
+    document.getElementById('theme-toggle-btn').onclick = () => {
+      state.ui.theme = state.ui.theme === 'light' ? 'dark' : 'light';
+      saveState();
+      renderAll();
+    };
 
-      document.body.className = light
-        ? 'bg-[#F6F5F1] text-[#11151C] antialiased selection:bg-amber-400 selection:text-slate-950'
-        : 'bg-[#0E1116] text-[#F3F5F8] antialiased selection:bg-amber-400 selection:text-slate-950';
+    function switchTab(tab) {
+      const target = ['home', 'calendar', 'test', 'help'].includes(tab) ? tab : 'home';
+      state.ui.activeTab = target;
+      if (target === 'calendar') state.ui.filter = 'All';
+      saveState();
 
-      document.getElementById('app-shell').className = light
-        ? 'min-h-screen flex flex-col justify-between bg-[#F6F5F1] text-[#11151C]'
-        : 'min-h-screen flex flex-col justify-between bg-[#0E1116] text-[#F3F5F8]';
-
-      document.getElementById('app-header').className = light
-        ? 'sticky top-0 z-30 border-b border-[#E2DFD7] bg-[#F6F5F1] px-3.5 sm:px-4 py-3 borg-transition'
-        : 'sticky top-0 z-30 border-b border-[#232936] bg-[#0E1116] px-3.5 sm:px-4 py-3 borg-transition';
-
-      document.getElementById('bottom-nav').className = light
-        ? 'fixed bottom-0 inset-x-0 z-30 border-t border-[#E2DFD7] bg-[#F6F5F1] safe-bottom-nav borg-transition'
-        : 'fixed bottom-0 inset-x-0 z-30 border-t border-[#232936] bg-[#0E1116] safe-bottom-nav borg-transition';
-
-      document.querySelectorAll('.borg-surface').forEach((el) => {
-        if (light) {
-          el.classList.remove('bg-[#161B24]', 'border-[#232936]');
-          el.classList.add('bg-[#FFFFFF]', 'border-[#E2DFD7]');
-        } else {
-          el.classList.remove('bg-[#FFFFFF]', 'border-[#E2DFD7]');
-          el.classList.add('bg-[#161B24]', 'border-[#232936]');
-        }
+      ['home', 'calendar', 'test', 'help'].forEach((t) => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== target);
       });
 
-      document.querySelectorAll('.borg-subsurface').forEach((el) => {
-        if (light) {
-          el.classList.remove('bg-[#0E1116]', 'border-[#232936]');
-          el.classList.add('bg-[#F6F5F1]', 'border-[#E2DFD7]');
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const active = btn.dataset.tab === target;
+        const pill = btn.querySelector('.nav-pill');
+        const label = btn.querySelector('.nav-label');
+        if (active) {
+          pill.style.backgroundColor = 'var(--accent-amber-bg)';
+          pill.style.color = 'var(--accent-amber)';
+          label.style.color = 'var(--accent-amber)';
         } else {
-          el.classList.remove('bg-[#F6F5F1]', 'border-[#E2DFD7]');
-          el.classList.add('bg-[#0E1116]', 'border-[#232936]');
+          pill.style.backgroundColor = 'transparent';
+          pill.style.color = 'var(--ink-muted)';
+          label.style.color = 'var(--ink-muted)';
         }
-      });
-
-      document.querySelectorAll('.pill-control').forEach((el) => {
-        if (light) {
-          el.classList.remove('bg-[#1C2330]', 'border-[#2E3748]', 'text-[#F3F5F8]', 'hover:bg-[#252E40]');
-          el.classList.add('bg-[#EFECE4]', 'border-[#D6D1C4]', 'text-[#11151C]', 'hover:bg-[#E4DFD3]');
-        } else {
-          el.classList.remove('bg-[#EFECE4]', 'border-[#D6D1C4]', 'text-[#11151C]', 'hover:bg-[#E4DFD3]');
-          el.classList.add('bg-[#1C2330]', 'border-[#2E3748]', 'text-[#F3F5F8]', 'hover:bg-[#252E40]');
-        }
-      });
-
-      document.querySelectorAll('.progress-rail').forEach((el) => {
-        if (light) {
-          el.classList.remove('bg-[#0E1116]', 'border-[#232936]');
-          el.classList.add('bg-[#ECE9E0]', 'border-[#D6D1C4]');
-        } else {
-          el.classList.remove('bg-[#ECE9E0]', 'border-[#D6D1C4]');
-          el.classList.add('bg-[#0E1116]', 'border-[#232936]');
-        }
-      });
-
-      document.querySelectorAll('.borg-input').forEach((el) => {
-        if (light) {
-          el.classList.remove('bg-[#0E1116]', 'border-[#232936]', 'text-[#F3F5F8]');
-          el.classList.add('bg-[#F6F5F1]', 'border-[#CFCAC0]', 'text-[#11151C]');
-        } else {
-          el.classList.remove('bg-[#F6F5F1]', 'border-[#CFCAC0]', 'text-[#11151C]');
-          el.classList.add('bg-[#0E1116]', 'border-[#232936]', 'text-[#F3F5F8]');
-        }
-      });
-
-      document.querySelectorAll('.muted-text').forEach((el) => {
-        if (light) {
-          el.classList.remove('text-[#9AA3B2]');
-          el.classList.add('text-[#4B5563]');
-        } else {
-          el.classList.remove('text-[#4B5563]');
-          el.classList.add('text-[#9AA3B2]');
-        }
-      });
-
-      document.querySelectorAll('.secondary-text').forEach((el) => {
-        if (light) {
-          el.classList.remove('text-[#D1D7E0]');
-          el.classList.add('text-[#374151]');
-        } else {
-          el.classList.remove('text-[#374151]');
-          el.classList.add('text-[#D1D7E0]');
-        }
-      });
-    }
-
-    function switchTab(targetTab) {
-      const valid = ['home', 'calendar', 'test', 'help'].includes(targetTab) ? targetTab : 'home';
-      appState.ui.activeTab = valid;
-      if (valid === 'calendar') {
-        appState.ui.filterMode = 'All';
-      }
-      persistState();
-
-      document.getElementById('tab-home').classList.toggle('hidden', valid !== 'home');
-      document.getElementById('tab-calendar').classList.toggle('hidden', valid !== 'calendar');
-      document.getElementById('tab-test').classList.toggle('hidden', valid !== 'test');
-      document.getElementById('tab-help').classList.toggle('hidden', valid !== 'help');
-
-      const light = isLightTheme();
-      document.querySelectorAll('.nav-pill').forEach((btn) => {
-        const active = btn.dataset.tab === valid;
-        btn.className = 'nav-pill py-2.5 px-2 rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 borg-transition cursor-pointer ' + (
-          active
-            ? 'bg-amber-400 text-slate-950'
-            : light
-              ? 'text-[#4B5563] hover:text-[#11151C] hover:bg-[#EFECE4]'
-              : 'text-[#9AA3B2] hover:text-[#F3F5F8] hover:bg-[#161B24]'
-        );
       });
 
       renderAll();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function renderHeaderBadges(dominantArch, beltInfo) {
-      const light = isLightTheme();
-      const archCluster = document.getElementById('header-archetype-cluster');
-      archCluster.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-bold truncate borg-transition ' + (
-        light
-          ? 'bg-[#FFFFFF] border-[#D6D1C4] text-[#11151C]'
-          : 'bg-[#161B24] border-[#293244] text-[#F3F5F8]'
-      );
-      archCluster.innerHTML = `${getArchetypeIcon(dominantArch, 'w-3.5 h-3.5')}<span class="truncate">${dominantArch}</span>`;
-
-      const beltPill = document.getElementById('header-belt-pill');
-      const b = beltInfo.belt;
-      beltPill.textContent = b.shortLabel;
-      beltPill.style.backgroundColor = b.pillBg;
-      beltPill.style.color = b.pillText;
-      beltPill.style.border = `1.5px solid ${b.pillBorder}`;
-    }
-
-    function renderHome() {
-      const completedChallenges = appState.challenges.filter((c) => c.status === 'Done');
-      const completedTotal = completedChallenges.length;
-      const beltInfo = computeBeltState(completedTotal);
-      const dominantArch = getDominantArchetype(appState.scores);
-      const light = isLightTheme();
-
-      renderHeaderBadges(dominantArch, beltInfo);
-
-      const firstEntryCard = document.getElementById('first-entry-test-card');
-      const activeStack = document.getElementById('home-active-stack');
-
-      if (!appState.testCompleted) {
-        firstEntryCard.classList.remove('hidden');
-        activeStack.classList.add('hidden');
-        return;
-      }
-
-      firstEntryCard.classList.add('hidden');
-      activeStack.classList.remove('hidden');
-
-      // Section 1: Belt Progression
-      document.getElementById('belt-progress-counter').textContent = beltInfo.isTopBelt
-        ? `${CHALLENGES_PER_BELT}/${CHALLENGES_PER_BELT}`
-        : `${beltInfo.stepCount}/${CHALLENGES_PER_BELT}`;
-
-      const barEl = document.getElementById('belt-progress-bar');
-      barEl.setAttribute('aria-valuenow', String(beltInfo.stepCount));
-      document.getElementById('belt-progress-fill').style.width = `${beltInfo.fillPct}%`;
-
-      document.getElementById('belt-badges-grid').innerHTML = BELTS.map((b, idx) => {
-        const isCurrent = idx === beltInfo.beltIndex;
-        const isPassed = idx < beltInfo.beltIndex;
-        return `
-          <div class="rounded-2xl p-1.5 sm:p-2 flex flex-col items-center text-center gap-1 border borg-transition ${
-            isCurrent
-              ? 'border-amber-400 bg-amber-400/12 scale-[1.02]'
-              : isPassed
-                ? light
-                  ? 'border-[#16A34A]/45 bg-[#16A34A]/8 opacity-75'
-                  : 'border-[#16A34A]/40 bg-[#16A34A]/10 opacity-75'
-                : light
-                  ? 'border-[#E2DFD7] bg-[#F6F5F1] opacity-45'
-                  : 'border-[#232936] bg-[#0E1116] opacity-40'
-          }">
-            <div
-              class="w-11 h-11 sm:w-13 sm:h-13 rounded-full flex items-center justify-center text-[10px] sm:text-[11px] font-extrabold tracking-tight ${
-                isCurrent ? 'ring-2 ring-amber-400 ring-offset-2 ' + (light ? 'ring-offset-white' : 'ring-offset-[#161B24]') : ''
-              }"
-              style="background:${b.swatchBg};color:${b.swatchText};border:2px solid ${b.swatchBorder};"
-            >
-              ${b.shortLabel}
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('belt-motivating-sentence').textContent = beltInfo.belt.motivatingCopy;
-
-      // Section 2: 7-Day Weekly Strip (Sun - Sat)
-      const { currentChallenge, previousChallenge } = getActiveAndPreviousChallenges();
-      renderWeeklyStrip(currentChallenge.dateKey);
-
-      // Section 3: Current Open Challenge
-      document.getElementById('current-challenge-meta').textContent =
-        `Day ${currentChallenge.day} · ${formatDateLabel(currentChallenge.dateKey)}`;
-      document.getElementById('current-challenge-archetype').innerHTML =
-        `${getArchetypeIcon(currentChallenge.archetype, 'w-4 h-4')}<span>${currentChallenge.archetype}</span>`;
-      document.getElementById('current-challenge-title').textContent = currentChallenge.title;
-      document.getElementById('current-challenge-desc').textContent = currentChallenge.description;
-
-      const noteBox = document.getElementById('current-challenge-note');
-      document.getElementById('current-challenge-mark-done-btn').onclick = () => {
-        handleCurrentChallengeMarkDone(currentChallenge.dateKey, noteBox.value);
-      };
-
-      // Section 4: Previous Challenge
-      document.getElementById('previous-challenge-meta').textContent =
-        `Day ${previousChallenge.day} · ${formatDateLabel(previousChallenge.dateKey)}`;
-      document.getElementById('previous-challenge-archetype').innerHTML =
-        `${getArchetypeIcon(previousChallenge.archetype, 'w-4 h-4')}<span>${previousChallenge.archetype}</span>`;
-      document.getElementById('previous-challenge-title').textContent = previousChallenge.title;
-      document.getElementById('previous-challenge-desc').textContent = previousChallenge.description;
-
-      const prevNoteEl = document.getElementById('previous-challenge-note');
-      if (previousChallenge.note) {
-        prevNoteEl.textContent = `Note: ${previousChallenge.note}`;
-        prevNoteEl.classList.remove('hidden');
-      } else {
-        prevNoteEl.classList.add('hidden');
-      }
-
-      const prevDone = previousChallenge.status === 'Done';
-      const prevStatusPill = document.getElementById('previous-challenge-status-pill');
-      prevStatusPill.innerHTML = prevDone
-        ? `${getGreenCheckCircle('w-3.5 h-3.5')}<span>Done</span>`
-        : `<span>Open</span>`;
-      prevStatusPill.className = 'inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-bold ' + (
-        prevDone
-          ? 'bg-[#16A34A]/15 text-[#16A34A] border border-[#16A34A]/35'
-          : 'bg-amber-400/15 text-amber-500 border border-amber-400/35'
-      );
-
-      const prevOpenControls = document.getElementById('previous-open-controls');
-      const prevDoneControls = document.getElementById('previous-done-controls');
-
-      if (prevDone) {
-        prevOpenControls.classList.add('hidden');
-        prevDoneControls.classList.remove('hidden');
-        document.getElementById('previous-challenge-reopen-btn').onclick = () => {
-          toggleChallengeStatus(previousChallenge.dateKey);
-        };
-      } else {
-        prevDoneControls.classList.add('hidden');
-        prevOpenControls.classList.remove('hidden');
-        const prevNoteInput = document.getElementById('previous-challenge-note-input');
-        prevNoteInput.value = '';
-        document.getElementById('previous-challenge-mark-done-btn').onclick = () => {
-          toggleChallengeStatus(previousChallenge.dateKey, prevNoteInput.value);
-          prevNoteInput.value = '';
-        };
-      }
-
-      // Section 5: Radar Diamond
-      renderRadarDiamond();
-
-      // Section 6: Completed Challenges Summary
-      document.getElementById('completed-count-pill').innerHTML =
-        `${getGreenCheckCircle('w-3.5 h-3.5')}<span>${completedTotal} Done</span>`;
-      document.getElementById('completed-summary-caption').textContent =
-        `${beltInfo.belt.fullName} · ${beltInfo.belt.meaning}`;
-
-      const doneListEl = document.getElementById('completed-challenges-list');
-      if (completedChallenges.length === 0) {
-        doneListEl.innerHTML = `<p class="muted-text text-sm py-2">No completed challenges yet. Mark your current challenge done to build your record.</p>`;
-      } else {
-        doneListEl.innerHTML = [...completedChallenges].reverse().map((item) => `
-          <div class="borg-subsurface rounded-2xl border p-3 flex items-start justify-between gap-3 borg-transition">
-            <div class="min-w-0 space-y-0.5">
-              <div class="flex items-center gap-1.5 text-xs font-bold">
-                ${getArchetypeIcon(item.archetype, 'w-3.5 h-3.5')}
-                <span>Day ${item.day} · ${formatDateLabel(item.dateKey)}</span>
-              </div>
-              <div class="text-sm font-extrabold truncate">${item.title}</div>
-              ${item.note ? `<div class="text-xs text-amber-400 truncate">${item.note}</div>` : ''}
-            </div>
-            <div class="pt-0.5">${getGreenCheckCircle('w-5 h-5')}</div>
-          </div>
-        `).join('');
-      }
-    }
-
-    function renderWeeklyStrip(activeDateKey) {
-      const anchor = parseDateKey(activeDateKey);
-      const sunday = addDays(anchor, -anchor.getDay());
-      const saturday = addDays(sunday, 6);
-      const light = isLightTheme();
-
-      document.getElementById('weekly-strip-range').textContent =
-        `${formatDateLabel(toDateKey(sunday))} – ${formatDateLabel(toDateKey(saturday))}`;
-
-      const byDate = new Map(appState.challenges.map((c) => [c.dateKey, c]));
-      const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-      const stripEl = document.getElementById('weekly-strip-days');
-      stripEl.innerHTML = '';
-
-      for (let i = 0; i < 7; i++) {
-        const dt = addDays(sunday, i);
-        const key = toDateKey(dt);
-        const ch = byDate.get(key);
-        const isCurrent = key === activeDateKey;
-        const isDone = ch?.status === 'Done';
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.setAttribute('role', 'listitem');
-        btn.className = 'rounded-2xl py-2.5 px-1 flex flex-col items-center justify-between gap-1.5 border borg-transition cursor-pointer ' + (
-          isCurrent
-            ? 'border-amber-400 bg-amber-400/12'
-            : light
-              ? 'border-[#E2DFD7] bg-[#FFFFFF] hover:border-[#C8C2B4]'
-              : 'border-[#232936] bg-[#161B24] hover:border-[#374151]'
-        );
-
-        const badge = isDone
-          ? getGreenCheckCircle('w-5 h-5')
-          : `<span class="w-5 h-5 inline-block" aria-hidden="true"></span>`;
-
-        btn.innerHTML = `
-          <span class="text-[11px] font-bold ${isCurrent ? 'text-amber-500' : (light ? 'text-[#4B5563]' : 'text-[#9AA3B2]')}">${dayNames[i]}</span>
-          <span class="text-xs sm:text-sm font-extrabold">${dt.getDate()}</span>
-          ${badge}
-        `;
-
-        btn.onclick = () => {
-          appState.ui.selectedDate = key;
-          appState.ui.viewMonth = key.slice(0, 7);
-          persistState();
-          switchTab('calendar');
-        };
-
-        stripEl.appendChild(btn);
-      }
-    }
-
-    function renderRadarDiamond() {
-      const svg = document.getElementById('radar-diamond');
-      const pillsWrap = document.getElementById('radar-archetype-pills');
-      const light = isLightTheme();
-
-      const cx = 160;
-      const cy = 130;
-      const maxR = 86;
-      const maxVal = Math.max(15, ...ARCHETYPES.map((a) => Number(appState.scores?.[a] ?? 0)));
-      const angles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
-
-      function pointAt(angle, r) {
-        return { x: cx + Math.cos(angle) * r, y: cy + Math.sin(angle) * r };
-      }
-
-      const outerPts = angles.map((a) => pointAt(a, maxR));
-      const midPts = angles.map((a) => pointAt(a, maxR * 0.5));
-      const valuePts = ARCHETYPES.map((arch, idx) => {
-        const val = Math.max(2, Number(appState.scores?.[arch] ?? 0));
-        const r = Math.min(maxR, (val / maxVal) * maxR);
-        return pointAt(angles[idx], r);
-      });
-
-      const gridColor = light ? '#CFCAC0' : '#2C3446';
-      const labelColor = light ? '#11151C' : '#F3F5F8';
-
-      svg.innerHTML = `
-        <polygon points="${outerPts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" fill="none" stroke="${gridColor}" stroke-width="1.5" />
-        <polygon points="${midPts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" fill="none" stroke="${gridColor}" stroke-width="1" stroke-dasharray="4 3" />
-        <line x1="${outerPts[0].x}" y1="${outerPts[0].y}" x2="${outerPts[2].x}" y2="${outerPts[2].y}" stroke="${gridColor}" stroke-width="1" />
-        <line x1="${outerPts[3].x}" y1="${outerPts[3].y}" x2="${outerPts[1].x}" y2="${outerPts[1].y}" stroke="${gridColor}" stroke-width="1" />
-        <polygon points="${valuePts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" fill="rgba(251, 191, 36, 0.24)" stroke="#f59e0b" stroke-width="2.5" />
-        ${valuePts.map((p, i) => `
-          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="${ARCHETYPE_STYLES[ARCHETYPES[i]].strokeHex}" stroke="${light ? '#FFFFFF' : '#0E1116'}" stroke-width="1.5" />
-        `).join('')}
-        <text x="${cx}" y="${cy - maxR - 12}" text-anchor="middle" fill="${labelColor}" font-size="12" font-weight="700">King</text>
-        <text x="${cx + maxR + 10}" y="${cy + 4}" text-anchor="start" fill="${labelColor}" font-size="12" font-weight="700">Warrior</text>
-        <text x="${cx}" y="${cy + maxR + 20}" text-anchor="middle" fill="${labelColor}" font-size="12" font-weight="700">Magician</text>
-        <text x="${cx - maxR - 10}" y="${cy + 4}" text-anchor="end" fill="${labelColor}" font-size="12" font-weight="700">Lover</text>
-      `;
-
-      pillsWrap.innerHTML = ARCHETYPES.map((arch) => `
-        <div class="borg-subsurface rounded-full border px-3.5 py-2 flex items-center justify-between gap-2 borg-transition">
-          <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold">
-            ${getArchetypeIcon(arch, 'w-4 h-4')}
-            <span>${arch}</span>
-          </span>
-          <span class="muted-text text-xs font-extrabold">${Number(appState.scores?.[arch] ?? 0)}</span>
-        </div>
-      `).join('');
-    }
-
-    function shiftMonth(monthStr, offset) {
-      const [y, m] = String(monthStr || toDateKey(new Date()).slice(0, 7)).split('-').map(Number);
-      const dt = new Date(y || new Date().getFullYear(), (m - 1 || 0) + offset, 1, 12, 0, 0);
-      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
-    }
-
-    function renderCalendar() {
-      const light = isLightTheme();
-      const monthKey = appState.ui.viewMonth || toDateKey(new Date()).slice(0, 7);
-      const [yPart, mPart] = monthKey.split('-').map(Number);
-      const yearNum = yPart || new Date().getFullYear();
-      const monthZero = (mPart || 1) - 1;
-
-      const monthTitle = new Date(yearNum, monthZero, 1, 12, 0, 0).toLocaleDateString('en-US', {
-        month: 'long',
-        year: 'numeric'
-      });
-
-      const byDate = new Map(appState.challenges.map((c) => [c.dateKey, c]));
-      const daysInMonth = new Date(yearNum, monthZero + 1, 0).getDate();
-      const firstWeekday = new Date(yearNum, monthZero, 1, 12, 0, 0).getDay();
-      const todayKey = toDateKey(new Date());
-      const selectedKey = appState.ui.selectedDate || todayKey;
-
-      let monthDone = 0;
-      const dayCells = [];
-
-      for (let i = 0; i < firstWeekday; i++) {
-        dayCells.push(`<div class="h-12 rounded-2xl" aria-hidden="true"></div>`);
-      }
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dk = `${yearNum}-${String(monthZero + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const ch = byDate.get(dk);
-        const isDone = ch?.status === 'Done';
-        if (isDone) monthDone += 1;
-
-        const isSelected = dk === selectedKey;
-        const isToday = dk === todayKey;
-
-        const checkEl = isDone
-          ? getGreenCheckCircle('w-4 h-4')
-          : `<span class="w-4 h-4 inline-block" aria-hidden="true"></span>`;
-
-        dayCells.push(`
-          <button
-            type="button"
-            data-month-day="${dk}"
-            class="h-12 rounded-2xl border flex flex-col items-center justify-center gap-1 borg-transition cursor-pointer ${
-              isSelected
-                ? 'border-amber-400 bg-amber-400/15 font-extrabold'
-                : light
-                  ? 'border-[#E2DFD7] bg-[#FFFFFF] hover:border-[#C8C2B4]'
-                  : 'border-[#232936] bg-[#161B24] hover:border-[#374151]'
-            }"
-          >
-            <span class="text-xs font-bold leading-none ${isToday ? 'text-amber-500 underline' : ''}">${d}</span>
-            ${checkEl}
-          </button>
-        `);
-      }
-
-      document.getElementById('calendar-month-heading').textContent = monthTitle;
-      document.getElementById('calendar-month-sub').textContent = `${monthDone} completed this month`;
-      document.getElementById('calendar-month-grid').innerHTML = dayCells.join('');
-
-      document.getElementById('month-prev-btn').onclick = () => {
-        appState.ui.viewMonth = shiftMonth(monthKey, -1);
-        persistState();
-        renderCalendar();
-      };
-
-      document.getElementById('month-next-btn').onclick = () => {
-        appState.ui.viewMonth = shiftMonth(monthKey, 1);
-        persistState();
-        renderCalendar();
-      };
-
-      document.querySelectorAll('button[data-month-day]').forEach((btn) => {
-        btn.onclick = () => {
-          appState.ui.selectedDate = btn.dataset.monthDay;
-          persistState();
-          renderCalendar();
-        };
-      });
-
-      const selectedCh = byDate.get(selectedKey) || {
-        day: '-',
-        dateKey: selectedKey,
-        archetype: 'King',
-        title: 'Unscheduled Day',
-        description: 'No challenge assigned for this date.',
-        status: 'Open',
-        note: ''
-      };
-      const isSelDone = selectedCh.status === 'Done';
-      const panel = document.getElementById('calendar-selected-panel');
-
-      panel.innerHTML = `
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <span class="muted-text text-xs font-bold">${formatDateLabel(selectedCh.dateKey)}</span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-bold ${
-            isSelDone
-              ? 'bg-[#16A34A]/15 text-[#16A34A] border border-[#16A34A]/35'
-              : 'bg-amber-400/15 text-amber-500 border border-amber-400/35'
-          }">
-            ${isSelDone ? `${getGreenCheckCircle('w-3.5 h-3.5')}<span>Done</span>` : `<span>Open</span>`}
-          </span>
-        </div>
-        <div class="flex items-center gap-1.5 text-sm font-extrabold">
-          ${getArchetypeIcon(selectedCh.archetype, 'w-4 h-4')}
-          <span>${selectedCh.title}</span>
-        </div>
-        <p class="secondary-text text-xs sm:text-sm">${selectedCh.description}</p>
-        ${selectedCh.note ? `<p class="text-xs font-semibold text-amber-400">Note: ${selectedCh.note}</p>` : ''}
-        ${byDate.has(selectedCh.dateKey) ? `
-          <div class="pt-1">
-            <button
-              type="button"
-              id="cal-panel-toggle-btn"
-              class="px-4 py-1.5 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 borg-transition cursor-pointer ${
-                isSelDone
-                  ? light
-                    ? 'bg-[#EFECE4] hover:bg-[#E4DFD3] text-[#11151C] border border-[#D6D1C4]'
-                    : 'bg-[#1C2330] hover:bg-[#252E40] text-[#F3F5F8] border border-[#2E3748]'
-                  : 'bg-[#16A34A] hover:bg-[#15803D] text-white'
-              }"
-            >
-              ${isSelDone ? `<span>Reopen</span>` : `<span>Mark done</span>`}
-            </button>
-          </div>
-        ` : ''}
-      `;
-
-      const panelBtn = document.getElementById('cal-panel-toggle-btn');
-      if (panelBtn) {
-        panelBtn.onclick = () => toggleChallengeStatus(selectedCh.dateKey);
-      }
-
-      const currentFilter = appState.ui.filterMode || 'All';
-      document.getElementById('filter-cycle-value').textContent = currentFilter;
-      document.getElementById('filter-cycle-pill').onclick = () => {
-        const nextIdx = (FILTER_CYCLE.indexOf(currentFilter) + 1) % FILTER_CYCLE.length;
-        appState.ui.filterMode = FILTER_CYCLE[nextIdx];
-        persistState();
-        renderCalendar();
-      };
-
-      const listEl = document.getElementById('calendar-reverse-list');
-      const items = [...appState.challenges]
-        .reverse()
-        .filter((ch) => currentFilter === 'All' || ch.status === currentFilter);
-
-      if (items.length === 0) {
-        listEl.innerHTML = `<p class="muted-text text-sm py-5 text-center">No ${currentFilter.toLowerCase()} challenges found.</p>`;
-        return;
-      }
-
-      listEl.innerHTML = items.map((ch) => {
-        const done = ch.status === 'Done';
-        return `
-          <article class="borg-subsurface rounded-2xl border p-3.5 space-y-2 borg-transition">
-            <div class="flex items-center justify-between gap-2 flex-wrap text-xs font-semibold muted-text">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span>Day ${ch.day}</span>
-                <span>·</span>
-                <span>${formatDateLabel(ch.dateKey)}</span>
-                <span class="inline-flex items-center gap-1 font-extrabold ${light ? 'text-[#11151C]' : 'text-[#F3F5F8]'}">
-                  ${getArchetypeIcon(ch.archetype, 'w-3.5 h-3.5')}
-                  ${ch.archetype}
-                </span>
-              </div>
-              <button
-                type="button"
-                data-toggle-item="${ch.dateKey}"
-                class="px-3.5 py-1.5 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 borg-transition cursor-pointer ${
-                  done
-                    ? 'bg-[#16A34A]/15 text-[#16A34A] border border-[#16A34A]/40 hover:bg-[#16A34A]/25'
-                    : 'bg-[#16A34A] text-white hover:bg-[#15803D]'
-                }"
-              >
-                ${done ? `${getGreenCheckCircle('w-3.5 h-3.5')}<span>Done</span>` : `<span>Mark done</span>`}
-              </button>
-            </div>
-            <h3 class="text-sm sm:text-base font-extrabold leading-snug">${ch.title}</h3>
-            <p class="secondary-text text-xs sm:text-sm leading-relaxed">${ch.description}</p>
-            ${ch.note ? `<p class="text-xs font-semibold text-amber-400">Note: ${ch.note}</p>` : ''}
-          </article>
-        `;
-      }).join('');
-
-      listEl.querySelectorAll('button[data-toggle-item]').forEach((btn) => {
-        btn.onclick = () => toggleChallengeStatus(btn.dataset.toggleItem);
-      });
-    }
-
-    function renderTest() {
-      const light = isLightTheme();
-      const statusLabel = document.getElementById('test-status-label');
-      const actionBtn = document.getElementById('test-action-btn');
-
-      const answeredCount = TEST_ITEMS.filter((item) => {
-        const v = Number(appState.answers[item.id]);
-        return v >= 1 && v <= 5;
-      }).length;
-
-      if (appState.testCompleted) {
-        statusLabel.textContent = appState.lastCalibratedDate
-          ? `Completed · ${formatDateLabel(appState.lastCalibratedDate)}`
-          : 'Completed';
-        actionBtn.textContent = 'Reset Test';
-        actionBtn.className = 'w-full py-3.5 px-5 rounded-full font-extrabold text-sm sm:text-base borg-transition cursor-pointer ' + (
-          light
-            ? 'bg-[#EFECE4] hover:bg-[#E4DFD3] text-[#11151C] border border-[#D6D1C4]'
-            : 'bg-[#1C2330] hover:bg-[#252E40] text-[#F3F5F8] border border-[#2E3748]'
-        );
-      } else {
-        statusLabel.textContent = `${answeredCount}/${TEST_ITEMS.length} answered`;
-        actionBtn.textContent = 'Complete Test';
-        actionBtn.className = 'w-full py-3.5 px-5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm sm:text-base borg-transition cursor-pointer';
-      }
-
-      const container = document.getElementById('test-questions-list');
-      container.innerHTML = TEST_ITEMS.map((item, idx) => {
-        const rawVal = Number(appState.answers[item.id]);
-        const picked = rawVal >= 1 && rawVal <= 5 ? rawVal : null;
-        return `
-          <div class="borg-subsurface rounded-2xl border p-3.5 space-y-2.5 borg-transition">
-            <p class="text-sm font-semibold leading-relaxed">
-              <span class="text-amber-500 font-extrabold mr-1.5">${idx + 1}.</span>
-              ${item.text}
-            </p>
-            <div class="grid grid-cols-5 gap-1.5" role="radiogroup" aria-label="Statement ${idx + 1} score from 1 to 5">
-              ${[1, 2, 3, 4, 5].map((val) => {
-                const selected = picked === val;
-                return `
-                  <button
-                    type="button"
-                    data-test-qid="${item.id}"
-                    data-test-val="${val}"
-                    aria-pressed="${selected}"
-                    class="py-2 rounded-full text-xs sm:text-sm font-extrabold border borg-transition cursor-pointer ${
-                      selected
-                        ? 'bg-amber-400 text-slate-950 border-amber-400'
-                        : light
-                          ? 'bg-[#FFFFFF] text-[#11151C] border-[#CFCAC0] hover:border-[#9CA3AF]'
-                          : 'bg-[#161B24] text-[#D1D7E0] border-[#232936] hover:border-[#4B5563]'
-                    }"
-                  >
-                    ${val}
-                  </button>
-                `;
-              }).join('')}
-            </div>
-            <div class="flex justify-between text-[11px] muted-text px-1">
-              <span>1 · Disagree</span>
-              <span>3 · Neutral</span>
-              <span>5 · Agree</span>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      container.querySelectorAll('button[data-test-qid]').forEach((btn) => {
-        btn.onclick = () => {
-          appState.answers[btn.dataset.testQid] = Number(btn.dataset.testVal);
-          persistState();
-          renderTest();
-        };
-      });
-    }
-
-    document.getElementById('first-entry-take-test-btn').addEventListener('click', () => {
-      switchTab('test');
-    });
-
-    document.getElementById('test-action-btn').addEventListener('click', () => {
-      if (!appState.testCompleted) {
-        const unanswered = TEST_ITEMS.filter((item) => {
-          const v = Number(appState.answers[item.id]);
-          return !(v >= 1 && v <= 5);
-        });
-
-        if (unanswered.length > 0) {
-          notifyUser(`Please answer all ${TEST_ITEMS.length} statements (${TEST_ITEMS.length - unanswered.length}/${TEST_ITEMS.length} done).`, 'info');
-          return;
-        }
-
-        const nextScores = { King: 0, Warrior: 0, Magician: 0, Lover: 0 };
-        TEST_ITEMS.forEach((item) => {
-          nextScores[item.archetype] += Number(appState.answers[item.id]);
-        });
-
-        const todayKey = toDateKey(new Date());
-        appState.testCompleted = true;
-        appState.scores = nextScores;
-        appState.lastCalibratedDate = todayKey;
-        appState.startDate = todayKey;
-        appState.profileVersion = Number(appState.profileVersion || 1) + 1;
-        appState.ui.selectedDate = todayKey;
-        appState.ui.viewMonth = todayKey.slice(0, 7);
-        appState.challenges = generateChallengePlan(todayKey, nextScores, appState.profileVersion);
-
-        persistState();
-        switchTab('home');
-        notifyUser(`Test completed. Dominant archetype: ${getDominantArchetype(nextScores)}.`, 'success');
-      } else {
-        appState.testCompleted = false;
-        appState.answers = {};
-        persistState();
-        renderTest();
-        renderHome();
-        notifyUser('Test reset. All answers cleared so you can retake it.', 'info');
-      }
-    });
-
-    document.getElementById('font-cycle-pill').addEventListener('click', () => {
-      appState.ui.fontIndex = ((appState.ui.fontIndex || 0) + 1) % FONT_CYCLE.length;
-      persistState();
-      applyThemeAndTypography();
-      renderRadarDiamond();
-    });
-
-    document.getElementById('theme-cycle-pill').addEventListener('click', () => {
-      appState.ui.themeMode = appState.ui.themeMode === 'Light' ? 'Dark' : 'Light';
-      persistState();
-      renderAll();
-    });
-
-    document.querySelectorAll('.nav-pill').forEach((btn) => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
     });
 
     function renderAll() {
-      applyThemeAndTypography();
+      applyAppearance();
+      renderHeader();
       renderHome();
       renderCalendar();
       renderTest();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      switchTab(appState.ui.activeTab || 'home');
+      switchTab(state.ui.activeTab || 'home');
     });
   </script>
 </body>
